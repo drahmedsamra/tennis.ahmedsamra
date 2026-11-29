@@ -13,6 +13,7 @@ export function getMarketingNavLinks(
   return [
     { label: links.pricing, href: "#pricing" },
     { label: links.services, href: "#services" },
+    { label: links.about, href: "#about" },
     { label: links.locations, href: "#locations" },
     { label: links.playerPortal, href: "#player-portal" },
     { label: links.contact, href: "#contact" },

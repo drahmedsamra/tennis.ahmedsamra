@@ -21,7 +21,7 @@
   "nav": {
     "brand": "Ahmed Samra Tennis",
     "links": {
-      "about": "My Story",
+      "about": "Philosophy",
       "services": "Services",
       "pricing": "Pricing",
       "locations": "Locations",
@@ -39,71 +39,71 @@
     }
   },
   "story": {
-    "eyebrow": "It’s Never Too Late to Reach Your Best",
-    "heading": "It doesn't matter when you started.. what matters is knowing how to get there.",
-    "intro": "I'm Ahmed Samra, and this is my tennis journey.",
+    "eyebrow": "Training Philosophy & Methodology",
+    "heading": "Tennis is not just talent.. it is science, biomechanics, and clear method.",
+    "intro": "Why do we rely on technical analysis and biomechanics instead of conventional guesswork? A journey that started by seeking the true principles of player development.",
     "stats": [
       {
-        "value": "+100",
-        "label": "Trophies & Titles",
-        "detail": "In my very first year competing across clubs and national events"
-      },
-      {
-        "value": "#4 in Egypt",
-        "label": "National Ranking",
-        "detail": "Ranked #4 in Egypt's national masters (35–40 age bracket)"
+        "value": "Biomechanics",
+        "label": "Sound Biomechanics",
+        "detail": "Optimizing stroke mechanics and the kinetic chain to prevent injury and maximize power"
       },
       {
         "value": "+50",
         "label": "Certified Credentials",
-        "detail": "Passed specialized exams in tennis biomechanics & technical analysis"
+        "detail": "Accredited studies in modern tennis coaching, biomechanics, and tactical analysis"
       },
       {
-        "value": "1st in Egypt",
-        "label": "Performance App",
-        "detail": "Developed Egypt's first proprietary tennis performance platform"
+        "value": "Digital System",
+        "label": "Match & Data Analysis",
+        "detail": "Developed Egypt's first proprietary platform for analyzing tennis match data and player trends"
+      },
+      {
+        "value": "Elite Level",
+        "label": "National & ITF Players",
+        "detail": "Applied methodology that helped develop national champions and Egyptian National Team juniors"
       }
     ],
     "chapters": [
       {
         "id": "beginning",
         "step": "01",
-        "badge": "The Beginning & The Challenge",
-        "title": "Starting Late with Unanswered Questions",
-        "text": "I started tennis at a late age, and my first year in the game was full of questions and uncomfortable experiences. I was playing tournaments and winning thanks to my raw talent, but I was never convinced of the technique I was playing with, nor did I feel I was developing the right way."
+        "badge": "The Conventional Dilemma",
+        "title": "When 'Talent Alone' Hits a Ceiling",
+        "text": "Across tennis courts, hundreds of enthusiastic players and juniors spend years in grueling daily practice without achieving their desired breakthrough, and the blame is often placed on 'lack of talent' or 'starting too late.' But the reality is fundamentally different: the obstacle is almost never the player's potential, but rather conventional coaching models that rely on repetitive guesswork and subjective impressions, lacking a scientific understanding of biomechanics and energy transfer."
       },
       {
         "id": "turning-point",
         "step": "02",
-        "badge": "The Turning Point",
-        "title": "The Match That Changed Everything",
-        "quote": "Win your way, and ignore the technique I taught you!",
-        "text": "One day, a moment occurred that changed my entire life with tennis. I had a match against a player who had a feud with my coach, and my coach was obsessed with me winning. Right before the match, he told me: 'Win your way, and forget the technique I taught you!' I won the match, but it left me questioning: How could the coach supposed to teach me proper technique ask me to discard what he taught and rely purely on instinct? That was when I decided to study tennis science myself. And with scientific study, I discovered that much of what was taught was fundamentally flawed."
+        "badge": "The Defining Catalyst",
+        "title": "The Match That Revealed the Missing Truth",
+        "quote": "Win any way you can.. forget the technique you were taught!",
+        "text": "Before entering a high-stakes competitive match, a coach gave a startling instruction: 'Just win your way.. don't worry about the technique we practiced!' The victory was sealed that day, but it triggered an undeniable question: If the technique a player practices for months collapses under real match pressure and is discarded by the coach, is the problem in the player.. or was the technique flawed from the beginning? That defining moment marked the start of an unwavering pursuit of true sports science in tennis."
       },
       {
         "id": "study-and-breakthrough",
         "step": "03",
-        "badge": "Scientific Study & Self-Application",
-        "title": "I Was My Own First Success Story",
-        "text": "From there, my real journey began. I studied Technical Analysis, Biomechanics, tactical blueprints, and physical conditioning, and decided to apply everything on myself first. The result? In my first year playing tennis, I achieved over 100 championships and club titles, reached #4 in Egypt's national masters ranking (35–40 age bracket), and built a respected name in Egypt's tennis community. With continuous study, I earned over 50 specialized certifications and passed all rigorous examinations. I was the first player to apply my scientific methodology upon, and the first success story proving that proper study and coaching can transform any player."
+        "badge": "Science & Biomechanics",
+        "title": "Deconstructing the Game: Motion, Balance, and Physics",
+        "text": "A deep and rigorous academic journey began, aligned with international standards and sports science: studying Biomechanics, the Kinetic Chain, dynamic balance, and energy conservation, backed by earning over 50 specialized certifications and technical credentials. Real-world application proved undeniable: replacing arbitrary tips with biomechanical laws elevated performance dramatically, producing consistent championship results, podium finishes, and high national rankings with maximum injury prevention. The conclusion was proven: science and biomechanical precision can transform any player at any stage."
       },
       {
         "id": "mentorship-and-national-team",
         "step": "04",
-        "badge": "Champion Mentorship & National Team",
-        "title": "From Solo Breakthrough to ITF & Egypt's National Team",
-        "text": "Afterwards, I decided to transfer this knowledge to others. I started providing detailed Match Analysis and Performance Analysis for players, diagnosing strengths and weaknesses, and tailoring individualized development roadmaps. I developed my own proprietary application to analyze tennis players' performance in Egypt, analyzing matches of promising talents. Over time, my analyses reached players competing in ITF tournaments, who praised and benefited from the breakdowns. Today, I maintain a comprehensive technical database for many of Egypt's top players across age groups. I applied this exact methodology with my children and numerous players, helping guide players who reached the Egyptian National Team, where I currently work with national team players on performance analysis and technical-physical development."
+        "badge": "Empowering Champions",
+        "title": "Harnessing Data and Analysis for Egypt's Champions",
+        "text": "The ultimate mission was transferring this methodology to players to save them years of trial and error. We developed Egypt's first proprietary tennis performance and match analysis platform, identifying strengths and weaknesses with digital accuracy and designing customized development plans. Today, we take pride in applying this scientific system with players representing the Egyptian National Team, as well as competitors on the International Tennis Federation (ITF) circuit who compete with technical mastery and poise."
       }
     ],
     "mission": {
-      "badge": "My Mission",
-      "statement": "My goal is not merely teaching tennis, but developing players scientifically and methodically, helping them transition from intermediate to advanced and professional competition.",
-      "quote": "I am not telling you that you can reach your peak just because I am a coach.. I am sharing a lived journey that began by testing the science on myself first.",
-      "closing": "It doesn't matter when you started.. what matters is learning right, training right, and knowing how to unlock your fullest potential.",
-      "sloganTop": "I Was My First Success Story.",
-      "sloganBottom": "Now, I Help Others Write Theirs.",
-      "ctaAssessment": "Start Your Technical Assessment",
-      "ctaWhatsapp": "Chat with Coach Ahmed"
+      "badge": "Our Vision & Mission",
+      "statement": "Our goal is not merely hitting balls across the net, but building a player with sound biomechanics, tactical intelligence, and the composure to compete and thrive at the highest levels.",
+      "quote": "We believe every player has untapped potential; our role through biomechanics and match analysis is to unlock that potential into consistent on-court excellence.",
+      "closing": "It doesn't matter when you started or your current level.. what matters is learning with the right scientific methodology that guarantees safe and rapid growth.",
+      "sloganTop": "Science & Analysis First",
+      "sloganBottom": "Empowering Every Player Toward the Peak",
+      "ctaAssessment": "Book a Video & Technical Assessment",
+      "ctaWhatsapp": "Chat Directly with Coach Ahmed"
     }
   },
   "about": {

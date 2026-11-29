@@ -36,10 +36,10 @@ const chapterIcons = [
 ];
 
 const statIcons = [
-  Trophy,   // +100 championships
-  Medal,    // #4 in Egypt
-  BookOpen, // +50 credentials
-  Zap,      // 1st performance app
+  Zap,      // Sound Biomechanics
+  BookOpen, // +50 Credentials
+  Compass,  // Digital Match Analysis
+  Trophy,   // National Champions & ITF
 ];
 
 export function StorySection({ content, locale }: StorySectionProps) {
@@ -47,8 +47,8 @@ export function StorySection({ content, locale }: StorySectionProps) {
   const isRtl = locale === "ar";
 
   const waMessage = isRtl
-    ? "أهلاً كابتن أحمد سمرة، قرأت قصتك الملهمة وأود الاستفسار عن برامج التدريب وخطة التطوير الفني."
-    : "Hello Coach Ahmed Samra, I read your inspiring story and would like to inquire about training programs and technical development.";
+    ? "أهلاً كابتن أحمد سمرة، اطلعت على فلسفة التدريب والمنهج العلمي وأود الاستفسار عن برامج التطوير الفني وتقييم الأداء."
+    : "Hello Coach Ahmed Samra, I read about your training philosophy and scientific methodology, and would like to inquire about technical development programs.";
   const waUrl = `${contactInfo.whatsappHref}?text=${encodeURIComponent(waMessage)}`;
 
   const visibleChapters = isExpanded
@@ -59,7 +59,7 @@ export function StorySection({ content, locale }: StorySectionProps) {
     <section
       id="about"
       aria-labelledby="story-heading"
-      className="relative isolate scroll-mt-14 overflow-hidden border-y border-emerald-600/20 bg-gradient-to-b from-[#eaf3eb] via-[#f3f8f4] to-[#eaf3eb] dark:from-slate-900 dark:via-slate-950 dark:to-slate-900 py-16 sm:py-24 lg:scroll-mt-16 shadow-[inset_0_4px_12px_rgba(0,0,0,0.03),inset_0_-4px_12px_rgba(0,0,0,0.03)]"
+      className="relative isolate scroll-mt-14 overflow-hidden border-b border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-950 py-16 sm:py-24 lg:scroll-mt-16"
     >
       {/* Invisible anchor for #story as well */}
       <span id="story" className="sr-only" />
@@ -217,7 +217,7 @@ export function StorySection({ content, locale }: StorySectionProps) {
             <span>
               {isExpanded
                 ? (isRtl ? "عرض تفاصيل أقل" : "Show Less")
-                : (isRtl ? "اقرأ القصة كاملة ورسالتي في التدريب (عرض المزيد)" : "Read Full Story & Mission (Show More)")}
+                : (isRtl ? "اقرأ المنهج كاملاً ورؤيتنا في التطوير (عرض المزيد)" : "Read Full Methodology & Vision (Show More)")}
             </span>
             <ChevronDown
               className={cn(
