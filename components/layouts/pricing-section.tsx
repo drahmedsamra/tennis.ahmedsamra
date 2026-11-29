@@ -1,8 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
   FileText,
   Sparkles,
   Target,
@@ -30,6 +34,7 @@ const planIcons: LucideIcon[] = [
 ];
 
 export function PricingSection({ content, locale = "ar" }: PricingSectionProps) {
+  const [showAllPlans, setShowAllPlans] = useState(false);
   const isRtl = locale === "ar";
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
@@ -82,9 +87,32 @@ export function PricingSection({ content, locale = "ar" }: PricingSectionProps) 
           })}
         </div>
 
-        {/* Bottom Row: 2 Specialized Plans */}
-        {bottomPlans.length > 0 ? (
-          <div className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-8 lg:gap-8">
+        {/* Toggle Show More Plans Button */}
+        {bottomPlans.length > 0 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllPlans(!showAllPlans)}
+              className="group inline-flex items-center gap-2 rounded-2xl border-2 border-emerald-600/30 bg-white dark:bg-slate-900 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-md hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+            >
+              <span>
+                {showAllPlans
+                  ? (isRtl ? "عرض باقات أقل" : "Show Fewer Plans")
+                  : (isRtl ? "عرض المزيد من الباقات المتخصصة (+2)" : "Show More Plans (+2)")}
+              </span>
+              <ChevronDown
+                className={cn(
+                  "size-4 text-emerald-600 dark:text-emerald-400 transition-transform duration-300",
+                  showAllPlans && "rotate-180"
+                )}
+              />
+            </button>
+          </div>
+        )}
+
+        {/* Bottom Row: 2 Specialized Plans (Visible when expanded) */}
+        {showAllPlans && bottomPlans.length > 0 && (
+          <div className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-8 lg:gap-8 animate-in fade-in-50 duration-500">
             {bottomPlans.map((plan, idx) => {
               const actualIndex = idx + 3;
               const Icon = planIcons[actualIndex] ?? Trophy;
@@ -102,7 +130,7 @@ export function PricingSection({ content, locale = "ar" }: PricingSectionProps) 
               );
             })}
           </div>
-        ) : null}
+        )}
 
         {/* Bottom Trust Assurance Note */}
         <div className="mt-12 text-center text-xs font-medium text-muted-foreground">

@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { Check, Compass, MapPin, MessageCircle, Navigation, Sparkles } from "lucide-react";
+import { Check, ChevronDown, Compass, MapPin, MessageCircle, Navigation, Sparkles } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { contactInfo } from "@/config/contact";
@@ -11,7 +14,12 @@ type LocationsSectionProps = {
 };
 
 export function LocationsSection({ content, locale }: LocationsSectionProps) {
+  const [showAllVenues, setShowAllVenues] = useState(false);
   const isRtl = locale === "ar";
+
+  const visibleVenues = showAllVenues
+    ? content.venues
+    : content.venues.slice(0, 3);
 
   return (
     <section
@@ -37,11 +45,16 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
           </p>
         </div>
 
-        {/* Venues Grid with Balanced 6-col Desktop Alignment */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
-          {content.venues.map((venue, idx) => {
+        {/* Venues Grid with Dynamic Responsive Alignment */}
+        <div
+          className={cn(
+            "mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2",
+            showAllVenues ? "lg:grid-cols-6" : "lg:grid-cols-3"
+          )}
+        >
+          {visibleVenues.map((venue, idx) => {
             const isFeatured = idx === 0; // Fifth Settlement (Sky Courts) featured
-            const isLast = idx === content.venues.length - 1;
+            const isLast = idx === visibleVenues.length - 1;
             const waMessage = isRtl
               ? `أهلاً كابتن أحمد سمرة، أود الاستفسار عن مواعيد وتفاصيل التدريب في فرع ${venue.area} - ${venue.venue}.`
               : `Hello Coach Ahmed Samra, I would like to inquire about training schedule and details at ${venue.venue} (${venue.area}).`;
@@ -56,9 +69,11 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
                   isFeatured
                     ? "border-emerald-500 shadow-lg shadow-emerald-500/10 ring-2 ring-emerald-500/20 hover:border-emerald-600 hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1"
                     : "border-slate-200/90 dark:border-slate-700/80 shadow-md shadow-slate-200/50 dark:shadow-none hover:border-emerald-500/70 hover:shadow-xl hover:shadow-emerald-500/15 hover:-translate-y-1",
-                  // 5 items grid layout: 3 on top row, 2 on bottom row (full balanced width)
-                  idx < 3 ? "lg:col-span-2" : "lg:col-span-3",
-                  isLast ? "sm:col-span-2 lg:col-span-3" : "sm:col-span-1"
+                  // 5 items grid layout when expanded
+                  showAllVenues
+                    ? (idx < 3 ? "lg:col-span-2" : "lg:col-span-3")
+                    : "lg:col-span-1",
+                  showAllVenues && isLast ? "sm:col-span-2 lg:col-span-3" : "sm:col-span-1"
                 )}
               >
                 {/* Decorative Top Accent Stripe */}
@@ -151,6 +166,29 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
             );
           })}
         </div>
+
+        {/* Toggle Show More Venues Button */}
+        {content.venues.length > 3 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllVenues(!showAllVenues)}
+              className="group inline-flex items-center gap-2 rounded-2xl border-2 border-emerald-600/30 bg-white dark:bg-slate-900 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-md hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+            >
+              <span>
+                {showAllVenues
+                  ? (isRtl ? "عرض فروع أقل" : "Show Fewer Locations")
+                  : (isRtl ? "عرض جميع الفروع والملاعب (+2)" : "Show All Locations (+2)")}
+              </span>
+              <ChevronDown
+                className={cn(
+                  "size-4 text-emerald-600 dark:text-emerald-400 transition-transform duration-300",
+                  showAllVenues && "rotate-180"
+                )}
+              />
+            </button>
+          </div>
+        )}
 
         {/* Compact & High-Contrast Consultation Banner */}
         <div className="mt-10 rounded-3xl border-2 border-emerald-500/30 bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-950 p-5 text-white shadow-xl sm:p-7">

@@ -1,8 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import {
   Award,
   BookOpen,
   Check,
+  ChevronDown,
   Compass,
   Flame,
   Medal,
@@ -39,12 +43,17 @@ const statIcons = [
 ];
 
 export function StorySection({ content, locale }: StorySectionProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
   const isRtl = locale === "ar";
 
   const waMessage = isRtl
     ? "أهلاً كابتن أحمد سمرة، قرأت قصتك الملهمة وأود الاستفسار عن برامج التدريب وخطة التطوير الفني."
     : "Hello Coach Ahmed Samra, I read your inspiring story and would like to inquire about training programs and technical development.";
   const waUrl = `${contactInfo.whatsappHref}?text=${encodeURIComponent(waMessage)}`;
+
+  const visibleChapters = isExpanded
+    ? content.chapters
+    : content.chapters.slice(0, 2);
 
   return (
     <section
@@ -121,7 +130,7 @@ export function StorySection({ content, locale }: StorySectionProps) {
 
         {/* Story Chapters Timeline */}
         <div className="mt-12 space-y-6 sm:space-y-8">
-          {content.chapters.map((chapter, idx) => {
+          {visibleChapters.map((chapter, idx) => {
             const Icon = chapterIcons[idx] ?? Flame;
             const isTurningPoint = chapter.id === "turning-point";
 
@@ -198,63 +207,86 @@ export function StorySection({ content, locale }: StorySectionProps) {
           })}
         </div>
 
-        {/* The Mission Manifesto Card */}
-        <div className="mt-12 relative overflow-hidden rounded-3xl border-2 border-emerald-500/40 bg-gradient-to-br from-slate-950 via-[#062013] to-slate-950 p-6 sm:p-12 text-white shadow-2xl">
-          {/* Atmospheric Glow Background */}
-          <div className="absolute -top-24 -end-24 size-80 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -start-24 size-80 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
+        {/* Expand / Collapse Button */}
+        <div className="mt-8 flex flex-col items-center justify-center">
+          <button
+            type="button"
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="group inline-flex items-center gap-2.5 rounded-2xl border-2 border-emerald-600/30 bg-white dark:bg-slate-900 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-md hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+          >
+            <span>
+              {isExpanded
+                ? (isRtl ? "عرض تفاصيل أقل" : "Show Less")
+                : (isRtl ? "اقرأ القصة كاملة ورسالتي في التدريب (عرض المزيد)" : "Read Full Story & Mission (Show More)")}
+            </span>
+            <ChevronDown
+              className={cn(
+                "size-4 text-emerald-600 dark:text-emerald-400 transition-transform duration-300",
+                isExpanded && "rotate-180"
+              )}
+            />
+          </button>
+        </div>
 
-          <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
-            {/* Mission Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-4 py-1.5 text-xs font-bold text-emerald-300">
-              <Compass className="size-3.5" />
-              <span>{content.mission.badge}</span>
-            </div>
+        {/* The Mission Manifesto Card (Expanded) */}
+        {isExpanded && (
+          <div className="mt-12 relative overflow-hidden rounded-3xl border-2 border-emerald-500/40 bg-gradient-to-br from-slate-950 via-[#062013] to-slate-950 p-6 sm:p-12 text-white shadow-2xl animate-in fade-in-50 duration-500">
+            {/* Atmospheric Glow Background */}
+            <div className="absolute -top-24 -end-24 size-80 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -start-24 size-80 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
 
-            {/* Core Statement */}
-            <p className="mt-5 text-lg sm:text-2xl font-black leading-relaxed sm:leading-snug text-white">
-              “{content.mission.statement}”
-            </p>
+            <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+              {/* Mission Badge */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-4 py-1.5 text-xs font-bold text-emerald-300">
+                <Compass className="size-3.5" />
+                <span>{content.mission.badge}</span>
+              </div>
 
-            {/* Personal Note */}
-            <p className="mt-4 text-sm sm:text-base text-emerald-200/90 leading-relaxed max-w-2xl">
-              {content.mission.quote}
-            </p>
-
-            {/* Closing Takeaway & Motto */}
-            <div className="mt-6 pt-6 border-t border-emerald-500/20 w-full max-w-xl">
-              <p className="text-xs sm:text-sm font-semibold text-slate-300">
-                {content.mission.closing}
+              {/* Core Statement */}
+              <p className="mt-5 text-lg sm:text-2xl font-black leading-relaxed sm:leading-snug text-white">
+                “{content.mission.statement}”
               </p>
 
-              <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-base sm:text-xl font-black text-emerald-400 tracking-wide">
-                <span>{content.mission.sloganTop}</span>
-                <span className="hidden sm:inline text-white/30">•</span>
-                <span className="text-white">{content.mission.sloganBottom}</span>
+              {/* Personal Note */}
+              <p className="mt-4 text-sm sm:text-base text-emerald-200/90 leading-relaxed max-w-2xl">
+                {content.mission.quote}
+              </p>
+
+              {/* Closing Takeaway & Motto */}
+              <div className="mt-6 pt-6 border-t border-emerald-500/20 w-full max-w-xl">
+                <p className="text-xs sm:text-sm font-semibold text-slate-300">
+                  {content.mission.closing}
+                </p>
+
+                <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-base sm:text-xl font-black text-emerald-400 tracking-wide">
+                  <span>{content.mission.sloganTop}</span>
+                  <span className="hidden sm:inline text-white/30">•</span>
+                  <span className="text-white">{content.mission.sloganBottom}</span>
+                </div>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="#registration"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-xs sm:text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400 hover:scale-105"
+                >
+                  <span>{content.mission.ctaAssessment}</span>
+                </Link>
+
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
+                >
+                  <MessageCircle className="size-4" />
+                  <span>{content.mission.ctaWhatsapp}</span>
+                </a>
               </div>
             </div>
-
-            {/* CTA Buttons */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="#registration"
-                className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-xs sm:text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400 hover:scale-105"
-              >
-                <span>{content.mission.ctaAssessment}</span>
-              </Link>
-
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-              >
-                <MessageCircle className="size-4" />
-                <span>{content.mission.ctaWhatsapp}</span>
-              </a>
-            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
