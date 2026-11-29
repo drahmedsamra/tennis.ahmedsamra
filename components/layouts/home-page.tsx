@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { AboutSection } from "@/components/layouts/about-section";
+import { StorySection } from "@/components/layouts/story-section";
 import { ContactSection } from "@/components/layouts/contact-section";
 import { GallerySlider } from "@/components/layouts/gallery-slider";
 import { LocationsSection } from "@/components/layouts/locations-section";
@@ -109,8 +109,8 @@ export function HomePage({
           content={dictionary.services}
         />
 
-        <AboutSection
-          content={dictionary.about}
+        <StorySection
+          content={dictionary.story}
           locale={locale}
         />
 

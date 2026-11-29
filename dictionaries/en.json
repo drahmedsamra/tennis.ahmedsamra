@@ -21,7 +21,7 @@
   "nav": {
     "brand": "Ahmed Samra Tennis",
     "links": {
-      "about": "About",
+      "about": "My Story",
       "services": "Services",
       "pricing": "Pricing",
       "locations": "Locations",
@@ -36,6 +36,74 @@
     "cta": {
       "book": "Start Your Assessment",
       "portal": "Enter Player Portal"
+    }
+  },
+  "story": {
+    "eyebrow": "It’s Never Too Late to Reach Your Best",
+    "heading": "It doesn't matter when you started.. what matters is knowing how to get there.",
+    "intro": "I'm Ahmed Samra, and this is my tennis journey.",
+    "stats": [
+      {
+        "value": "+100",
+        "label": "Trophies & Titles",
+        "detail": "In my very first year competing across clubs and national events"
+      },
+      {
+        "value": "#4 in Egypt",
+        "label": "National Ranking",
+        "detail": "Ranked #4 in Egypt's national masters (35–40 age bracket)"
+      },
+      {
+        "value": "+50",
+        "label": "Certified Credentials",
+        "detail": "Passed specialized exams in tennis biomechanics & technical analysis"
+      },
+      {
+        "value": "1st in Egypt",
+        "label": "Performance App",
+        "detail": "Developed Egypt's first proprietary tennis performance platform"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "beginning",
+        "step": "01",
+        "badge": "The Beginning & The Challenge",
+        "title": "Starting Late with Unanswered Questions",
+        "text": "I started tennis at a late age, and my first year in the game was full of questions and uncomfortable experiences. I was playing tournaments and winning thanks to my raw talent, but I was never convinced of the technique I was playing with, nor did I feel I was developing the right way."
+      },
+      {
+        "id": "turning-point",
+        "step": "02",
+        "badge": "The Turning Point",
+        "title": "The Match That Changed Everything",
+        "quote": "Win your way, and ignore the technique I taught you!",
+        "text": "One day, a moment occurred that changed my entire life with tennis. I had a match against a player who had a feud with my coach, and my coach was obsessed with me winning. Right before the match, he told me: 'Win your way, and forget the technique I taught you!' I won the match, but it left me questioning: How could the coach supposed to teach me proper technique ask me to discard what he taught and rely purely on instinct? That was when I decided to study tennis science myself. And with scientific study, I discovered that much of what was taught was fundamentally flawed."
+      },
+      {
+        "id": "study-and-breakthrough",
+        "step": "03",
+        "badge": "Scientific Study & Self-Application",
+        "title": "I Was My Own First Success Story",
+        "text": "From there, my real journey began. I studied Technical Analysis, Biomechanics, tactical blueprints, and physical conditioning, and decided to apply everything on myself first. The result? In my first year playing tennis, I achieved over 100 championships and club titles, reached #4 in Egypt's national masters ranking (35–40 age bracket), and built a respected name in Egypt's tennis community. With continuous study, I earned over 50 specialized certifications and passed all rigorous examinations. I was the first player to apply my scientific methodology upon, and the first success story proving that proper study and coaching can transform any player."
+      },
+      {
+        "id": "mentorship-and-national-team",
+        "step": "04",
+        "badge": "Champion Mentorship & National Team",
+        "title": "From Solo Breakthrough to ITF & Egypt's National Team",
+        "text": "Afterwards, I decided to transfer this knowledge to others. I started providing detailed Match Analysis and Performance Analysis for players, diagnosing strengths and weaknesses, and tailoring individualized development roadmaps. I developed my own proprietary application to analyze tennis players' performance in Egypt, analyzing matches of promising talents. Over time, my analyses reached players competing in ITF tournaments, who praised and benefited from the breakdowns. Today, I maintain a comprehensive technical database for many of Egypt's top players across age groups. I applied this exact methodology with my children and numerous players, helping guide players who reached the Egyptian National Team, where I currently work with national team players on performance analysis and technical-physical development."
+      }
+    ],
+    "mission": {
+      "badge": "My Mission",
+      "statement": "My goal is not merely teaching tennis, but developing players scientifically and methodically, helping them transition from intermediate to advanced and professional competition.",
+      "quote": "I am not telling you that you can reach your peak just because I am a coach.. I am sharing a lived journey that began by testing the science on myself first.",
+      "closing": "It doesn't matter when you started.. what matters is learning right, training right, and knowing how to unlock your fullest potential.",
+      "sloganTop": "I Was My First Success Story.",
+      "sloganBottom": "Now, I Help Others Write Theirs.",
+      "ctaAssessment": "Start Your Technical Assessment",
+      "ctaWhatsapp": "Chat with Coach Ahmed"
     }
   },
   "about": {
