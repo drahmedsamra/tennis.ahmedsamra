@@ -19,7 +19,7 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
 
   const visibleVenues = showAllVenues
     ? content.venues
-    : content.venues.slice(0, 3);
+    : content.venues.slice(0, 1);
 
   return (
     <section
@@ -48,8 +48,10 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
         {/* Venues Grid with Dynamic Responsive Alignment */}
         <div
           className={cn(
-            "mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2",
-            showAllVenues ? "lg:grid-cols-6" : "lg:grid-cols-3"
+            "mt-10",
+            showAllVenues
+              ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6"
+              : "mx-auto max-w-2xl"
           )}
         >
           {visibleVenues.map((venue, idx) => {
@@ -72,8 +74,8 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
                   // 5 items grid layout when expanded
                   showAllVenues
                     ? (idx < 3 ? "lg:col-span-2" : "lg:col-span-3")
-                    : "lg:col-span-1",
-                  showAllVenues && isLast ? "sm:col-span-2 lg:col-span-3" : "sm:col-span-1"
+                    : "",
+                  showAllVenues && isLast ? "sm:col-span-2 lg:col-span-3" : ""
                 )}
               >
                 {/* Decorative Top Accent Stripe */}
@@ -168,7 +170,7 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
         </div>
 
         {/* Toggle Show More Venues Button */}
-        {content.venues.length > 3 && (
+        {content.venues.length > 1 && (
           <div className="mt-8 flex justify-center">
             <button
               type="button"
@@ -178,7 +180,9 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
               <span>
                 {showAllVenues
                   ? (isRtl ? "عرض فروع أقل" : "Show Fewer Locations")
-                  : (isRtl ? "عرض جميع الفروع والملاعب (+2)" : "Show All Locations (+2)")}
+                  : (isRtl
+                      ? `عرض باقي أماكن التدريب (+${content.venues.length - 1})`
+                      : `Show More Locations (+${content.venues.length - 1})`)}
               </span>
               <ChevronDown
                 className={cn(
