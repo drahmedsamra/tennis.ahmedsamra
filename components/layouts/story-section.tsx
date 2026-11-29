@@ -36,10 +36,10 @@ const chapterIcons = [
 ];
 
 const statIcons = [
-  Zap,      // Sound Biomechanics
-  BookOpen, // +50 Credentials
-  Compass,  // Digital Match Analysis
-  Trophy,   // National Champions & ITF
+  Trophy,   // +100 championships
+  Medal,    // #4 in Egypt
+  BookOpen, // +50 credentials
+  Zap,      // 1st performance app
 ];
 
 export function StorySection({ content, locale }: StorySectionProps) {
@@ -47,8 +47,8 @@ export function StorySection({ content, locale }: StorySectionProps) {
   const isRtl = locale === "ar";
 
   const waMessage = isRtl
-    ? "أهلاً كابتن أحمد سمرة، اطلعت على فلسفة التدريب والمنهج العلمي وأود الاستفسار عن برامج التطوير الفني وتقييم الأداء."
-    : "Hello Coach Ahmed Samra, I read about your training philosophy and scientific methodology, and would like to inquire about technical development programs.";
+    ? "أهلاً كابتن أحمد سمرة، قرأت قصتك الملهمة وأود الاستفسار عن برامج التدريب وخطة التطوير الفني."
+    : "Hello Coach Ahmed Samra, I read your inspiring story and would like to inquire about training programs and technical development.";
   const waUrl = `${contactInfo.whatsappHref}?text=${encodeURIComponent(waMessage)}`;
 
   const visibleChapters = isExpanded
@@ -217,7 +217,7 @@ export function StorySection({ content, locale }: StorySectionProps) {
             <span>
               {isExpanded
                 ? (isRtl ? "عرض تفاصيل أقل" : "Show Less")
-                : (isRtl ? "اقرأ المنهج كاملاً ورؤيتنا في التطوير (عرض المزيد)" : "Read Full Methodology & Vision (Show More)")}
+                : (isRtl ? "اقرأ القصة كاملة ورسالتي في التدريب (عرض المزيد)" : "Read Full Story & Mission (Show More)")}
             </span>
             <ChevronDown
               className={cn(

@@ -11,9 +11,9 @@ export function getMarketingNavLinks(
   const { links } = dictionary.nav;
 
   return [
+    { label: links.about, href: "#about" },
     { label: links.pricing, href: "#pricing" },
     { label: links.services, href: "#services" },
-    { label: links.about, href: "#about" },
     { label: links.locations, href: "#locations" },
     { label: links.playerPortal, href: "#player-portal" },
     { label: links.contact, href: "#contact" },
