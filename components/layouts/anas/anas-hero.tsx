@@ -125,11 +125,16 @@ export function AnasHero({ locale }: AnasHeroProps) {
                 <Image
                   src="/images/anas/ahmed-samra-anas.webp"
                   alt="كابتن أحمد سمرة وكابتن أنس على أرض الملعب بالبطولات"
-                  width={600}
-                  height={800}
+                  width={633}
+                  height={829}
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 400px, 450px"
-                  className="w-full object-cover object-center aspect-[3/4]"
+                  className="w-full object-cover object-center aspect-[633/829]"
                   priority
+                  fetchPriority="high"
+                  loading="eager"
+                  quality={85}
+                  placeholder="blur"
+                  blurDataURL="data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoQABUAPzmGuVOvKSWisAgB4CcJZgCsACICaMzGQ0LtlrsAAP4nbFgeTSZ8g+TZRBWE5UVziVYmKizxGtapKGnV/jozMIgYU49d5L2ilSDsATAm+LhzrwiKTAdwIqPCX/WGjfrzG86zd2M678xR6BIKouFufzwAAAA="
                 />
 
                 {/* Caption Bar */}

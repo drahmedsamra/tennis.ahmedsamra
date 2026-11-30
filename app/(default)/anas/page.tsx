@@ -20,6 +20,8 @@ import type { Report } from "@/types/reports";
 
 const locale = "ar";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://tennis.ahmedsamra.com"),
   title: "كابتن أحمد سمرة & كابتن أنس | تدريب وتحليل أداء لاعبي التنس",
