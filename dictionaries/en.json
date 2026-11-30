@@ -42,33 +42,13 @@
     "eyebrow": "It’s Never Too Late to Reach Your Best",
     "heading": "My Tennis Story",
     "intro": "I've been an athlete since childhood and a track & field champion, which laid my foundation when I started tennis. I fell in love with the game and developed an immense passion to master it.",
-    "stats": [
-      {
-        "value": "Athletics Champion",
-        "label": "Athletic Foundation",
-        "detail": "Speed, agility and endurance that supported my tennis journey"
-      },
-      {
-        "value": "+50",
-        "label": "Certified Credentials",
-        "detail": "Accredited courses & examinations from Egyptian Fed & ITF"
-      },
-      {
-        "value": "#4 in Egypt",
-        "label": "National Masters Rank",
-        "detail": "Ranked #4 nationwide in the 35–40 age category"
-      },
-      {
-        "value": "Egypt National Team",
-        "label": "Mentorship & Tech App",
-        "detail": "Mentoring Omnia, Ziad & national team players, and building a data app"
-      }
-    ],
+    "showMore": "Read Full Story (Show More)",
+    "showLess": "Show Less",
     "chapters": [
       {
         "id": "beginning",
         "step": "01",
-        "badge": "The Beginning & Challenge",
+        "badge": "The Beginning & Experience",
         "title": "Winning Without Technique.. and The Coach Lesson",
         "text": "From the very beginning, I won multiple tournaments and many people noticed my athleticism, speed, and court movement. But there was a glaring contradiction: I was winning matches and titles, yet I didn't know how to hit a forehand or backhand properly, and I had major technical flaws.\n\nI began training with several coaches and benefited from some, but then an incident happened that made me rethink everything.\n\nI met someone who claimed to be a specialized coach and saw my tournament wins. He capitalized on my passion and desire to improve, convincing me he could fix my technical flaws and elevate my level.\n\nI trained with him, but over time I discovered there was no real progress. I was still winning with my raw athleticism, without true technical improvement. In return, he used my results to market himself and attract new players, claiming credit for my wins.\n\nOver 40 players joined him through my recommendation, believing he was the reason for my success. But the experience wasn't what they expected, they eventually left him, and some blamed me for referring them.\n\nThis was an invaluable lesson. I realized talent and athleticism can produce short-term wins, but without sound technique and true sports science, a player will never reach their fullest potential."
       },
@@ -85,18 +65,17 @@
         "badge": "Developing Others",
         "title": "From My Experience to Developing Others",
         "text": "After seeing the methodology succeed on myself, I began applying it with others. It started with my daughter Omnia, who reached the Egyptian National Team. I applied the same method with my son Ziad, who transitioned from soccer, and it succeeded brilliantly to the point that everyone assumes he's played tennis since early childhood.\n\nOver time, I expanded to work with other players, including Egyptian National Team players, in performance analysis and technical-physical development.\n\nI also developed Match Analysis and technical reports, diagnosing strengths and weaknesses and crafting customized roadmaps. Today, I maintain an extensive analytics database for Egypt's top players across age groups, and developed my own proprietary Tennis Performance App to harness technology and data in player development."
+      },
+      {
+        "id": "coaching-philosophy",
+        "step": "04",
+        "badge": "Coaching Philosophy",
+        "title": "My Coaching Philosophy",
+        "text": "My goal is not merely teaching tennis from scratch; my core specialty is advancing players from intermediate to advanced and professional competition.\n\nThrough Technical Analysis, Match Analysis, and Performance Analysis, I focus on understanding the player, mapping their strengths and weaknesses, and tailoring a development plan aligned with their goals.\n\nMy experience taught me that it doesn't matter when you started or where you began. What matters is learning right, training right, understanding your body and your game, and knowing how to unlock your peak potential.\n\nI Was My First Success Story.\nNow, I Help Others Write Theirs."
       }
     ],
-    "mission": {
-      "badge": "My Coaching Philosophy",
-      "statement": "My goal is not merely teaching tennis from scratch; my core specialty is advancing players from intermediate to advanced and professional competition.",
-      "quote": "Through Technical Analysis, Match Analysis, and Performance Analysis, I focus on understanding the player, mapping their strengths and weaknesses, and tailoring a development plan aligned with their goals.",
-      "closing": "My experience taught me that it doesn't matter when you started or where you began. What matters is learning right, training right, understanding your body and your game, and knowing how to unlock your peak potential.",
-      "sloganTop": "I Was My First Success Story.",
-      "sloganBottom": "Now, I Help Others Write Theirs.",
-      "ctaAssessment": "Start Your Technical Assessment",
-      "ctaWhatsapp": "Chat with Coach Ahmed"
-    }
+    "ctaAssessment": "Start Your Technical Assessment",
+    "ctaWhatsapp": "Chat with Coach Ahmed"
   },
   "about": {
     "eyebrow": "About Ahmed",
