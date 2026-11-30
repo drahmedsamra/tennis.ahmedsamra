@@ -15,7 +15,9 @@ type PlayerSearchFormProps = {
   ) => Promise<SearchState>;
   locale?: Locale;
   redirectToHome?: boolean;
+  redirectPath?: string;
   showInternalHeading?: boolean;
+  helpText?: string;
 };
 
 const initialState: SearchState = {
@@ -58,20 +60,28 @@ export default function PlayerSearchForm({
   action,
   locale = "ar",
   redirectToHome = false,
+  redirectPath,
   showInternalHeading = false,
+  helpText,
 }: PlayerSearchFormProps) {
   const router = useRouter();
   const [state, formAction] = useActionState(action, initialState);
 
   useEffect(() => {
     if (state.success && state.playerCode) {
-      router.push(
-        redirectToHome
-          ? `/?player=${encodeURIComponent(state.playerCode)}`
-          : `/player/${state.playerCode}`
-      );
+      if (redirectPath) {
+        router.push(
+          `${redirectPath}?player=${encodeURIComponent(state.playerCode)}`
+        );
+      } else {
+        router.push(
+          redirectToHome
+            ? `/?player=${encodeURIComponent(state.playerCode)}`
+            : `/player/${state.playerCode}`
+        );
+      }
     }
-  }, [state, router, redirectToHome]);
+  }, [state, router, redirectToHome, redirectPath]);
 
   const content =
     locale === "ar"
@@ -126,7 +136,7 @@ export default function PlayerSearchForm({
       <SubmitButton locale={locale} />
 
       <p className="text-center text-xs text-muted-foreground">
-        {content.help}
+        {helpText || content.help}
       </p>
     </form>
   );

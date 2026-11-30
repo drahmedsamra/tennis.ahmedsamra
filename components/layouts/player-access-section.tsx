@@ -8,10 +8,20 @@ import type { Locale } from "@/lib/i18n/config";
 type PlayerAccessSectionProps = {
   locale: Locale;
   redirectToHome?: boolean;
+  redirectPath?: string;
   searchAction?: (
     prevState: SearchState,
     formData: FormData
   ) => Promise<SearchState>;
+  customContent?: {
+    cardEyebrow?: string;
+    cardTitle?: string;
+    cardSubtitle?: string;
+    noCodeText?: string;
+    registerAction?: string;
+    ctaDirect?: string;
+    helpText?: string;
+  };
 };
 
 const portalContent = {
@@ -36,9 +46,15 @@ const portalContent = {
 export function PlayerAccessSection({
   locale,
   redirectToHome = false,
+  redirectPath,
   searchAction,
+  customContent,
 }: PlayerAccessSectionProps) {
-  const content = portalContent[locale];
+  const baseContent = portalContent[locale];
+  const content = {
+    ...baseContent,
+    ...customContent,
+  };
   const isRtl = locale === "ar";
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
@@ -90,6 +106,8 @@ export function PlayerAccessSection({
                     action={searchAction}
                     locale={locale}
                     redirectToHome={redirectToHome}
+                    redirectPath={redirectPath}
+                    helpText={customContent?.helpText}
                   />
                 ) : (
                   <div className="space-y-4 pt-2">
