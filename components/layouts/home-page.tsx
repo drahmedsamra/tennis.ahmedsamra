@@ -108,11 +108,6 @@ export function HomePage({
           content={dictionary.services}
         />
 
-        <StorySection
-          content={dictionary.story}
-          locale={locale}
-        />
-
         <GallerySlider
           content={dictionary.gallery}
           locale={locale}
@@ -121,6 +116,11 @@ export function HomePage({
 
         <LocationsSection
           content={dictionary.locations}
+          locale={locale}
+        />
+
+        <StorySection
+          content={dictionary.story}
           locale={locale}
         />
       </main>
