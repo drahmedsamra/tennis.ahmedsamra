@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { Check, ChevronDown, Compass, MapPin, MessageCircle, Navigation, Sparkles } from "lucide-react";
+import { Check, ChevronDown, MapPin, MessageCircle, Navigation, Sparkles } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { contactInfo } from "@/config/contact";
@@ -193,40 +192,6 @@ export function LocationsSection({ content, locale }: LocationsSectionProps) {
             </button>
           </div>
         )}
-
-        {/* Compact & High-Contrast Consultation Banner */}
-        <div className="mt-10 rounded-3xl border-2 border-emerald-500/30 bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-950 p-5 text-white shadow-xl sm:p-7">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 px-3 py-0.5 text-xs font-bold text-emerald-400">
-                <Compass className="size-3.5" />
-                <span>{content.question}</span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                {content.questionCta}
-              </p>
-            </div>
-
-            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-              <a
-                href={contactInfo.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-md shadow-emerald-500/30 transition hover:bg-emerald-400 hover:shadow-lg"
-              >
-                <MessageCircle className="size-4" />
-                <span>واتساب مباشر</span>
-              </a>
-
-              <Link
-                href="#registration"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur transition hover:bg-white/20"
-              >
-                <span>طلب تسجيل لاعب</span>
-              </Link>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
