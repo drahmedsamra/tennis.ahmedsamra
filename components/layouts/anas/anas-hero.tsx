@@ -127,6 +127,7 @@ export function AnasHero({ locale }: AnasHeroProps) {
                   alt="كابتن أحمد سمرة وكابتن أنس على أرض الملعب بالبطولات"
                   width={600}
                   height={800}
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 400px, 450px"
                   className="w-full object-cover object-center aspect-[3/4]"
                   priority
                 />

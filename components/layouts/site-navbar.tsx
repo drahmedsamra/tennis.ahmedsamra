@@ -35,7 +35,14 @@ export function SiteNavbar({ links, locale }: SiteNavbarProps) {
   useEffect(() => {
     const updateFromHash = () => setActiveHref(window.location.hash);
     const sections = links
-      .map((link) => document.querySelector(link.href))
+      .filter((link) => link.href.startsWith("#") && link.href.length > 1)
+      .map((link) => {
+        try {
+          return document.querySelector(link.href);
+        } catch {
+          return null;
+        }
+      })
       .filter((section): section is HTMLElement => section instanceof HTMLElement);
 
     const observer = new IntersectionObserver(
@@ -75,7 +82,9 @@ export function SiteNavbar({ links, locale }: SiteNavbarProps) {
   }
 
   function handleSectionClick(href: string) {
-    setActiveHref(href);
+    if (href.startsWith("#")) {
+      setActiveHref(href);
+    }
     setMobileOpen(false);
   }
 
