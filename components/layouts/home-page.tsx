@@ -9,6 +9,7 @@ import { PlayerAccessSection } from "@/components/layouts/player-access-section"
 import { PlayerRegistrationForm } from "@/components/layouts/player-registration-form";
 import { PricingSection } from "@/components/layouts/pricing-section";
 import { ServicesSection } from "@/components/layouts/services-section";
+import { StorySection } from "@/components/layouts/story-section";
 
 import { SiteFooter } from "@/components/layouts/site-footer";
 import { SiteNavbar } from "@/components/layouts/site-navbar";
@@ -105,6 +106,11 @@ export function HomePage({
 
         <ServicesSection
           content={dictionary.services}
+        />
+
+        <StorySection
+          content={dictionary.story}
+          locale={locale}
         />
 
         <GallerySlider

@@ -53,16 +53,16 @@ export function StorySection({ content, locale }: StorySectionProps) {
 
   const visibleChapters = isExpanded
     ? content.chapters
-    : content.chapters.slice(0, 2);
+    : content.chapters.slice(0, 1);
 
   return (
     <section
-      id="about"
+      id="story"
       aria-labelledby="story-heading"
       className="relative isolate scroll-mt-14 overflow-hidden border-b border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-950 py-16 sm:py-24 lg:scroll-mt-16"
     >
-      {/* Invisible anchor for #story as well */}
-      <span id="story" className="sr-only" />
+      {/* Invisible anchor for #about as well */}
+      <span id="about" className="sr-only" />
 
       {/* Subtle Court Decorative Markings */}
       <div
@@ -185,20 +185,8 @@ export function StorySection({ content, locale }: StorySectionProps) {
                     {chapter.title}
                   </h3>
 
-                  {/* Special Turning Point Quote Box */}
-                  {chapter.quote && (
-                    <div className="rounded-2xl border-s-4 border-amber-500 bg-amber-500/10 p-4 sm:p-5">
-                      <div className="flex items-start gap-3">
-                        <Quote className="size-6 shrink-0 text-amber-600 dark:text-amber-400 rotate-180" />
-                        <p className="text-base sm:text-lg font-black italic text-amber-950 dark:text-amber-100">
-                          “{chapter.quote}”
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
                   {/* Chapter Body Text */}
-                  <p className="text-sm sm:text-base leading-relaxed sm:leading-8 text-slate-700 dark:text-slate-200 font-normal">
+                  <p className="text-sm sm:text-base leading-relaxed sm:leading-8 text-slate-700 dark:text-slate-200 font-normal whitespace-pre-line">
                     {chapter.text}
                   </p>
                 </div>
