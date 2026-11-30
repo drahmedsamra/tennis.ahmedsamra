@@ -1,8 +1,4 @@
-import PlayerHero from "@/components/player/playerid/PlayerHero";
-import PlayerDashboard from "@/components/player/playerid/PlayerDashboard";
-import PlayerDetails from "@/components/player/playerid/PlayerDetails";
-import PlayerReports from "@/components/player/playerid/PlayerReports";
-
+import { PlayerDashboardView } from "@/components/player/PlayerDashboardView";
 import { getPlayer } from "@/services/players";
 
 type Props = {
@@ -29,28 +25,11 @@ export default async function PlayerPage({
   }
 
   return (
-    <main className="min-h-screen bg-slate-50">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
-
-        <PlayerHero
-          player={player}
-          reportsCount={reports.length}
-        />
-
-        <PlayerDashboard
-          reportsCount={reports.length}
-        />
-
-        <PlayerDetails
-          player={player}
-        />
-
-        <PlayerReports
-          playerCode={player.player_code}
-          reports={reports}
-        />
-
-      </div>
-    </main>
+    <PlayerDashboardView
+      player={player}
+      reports={reports}
+      backHref="/"
+      backLabel="العودة للرئيسية / البحث عن لاعب آخر"
+    />
   );
 }

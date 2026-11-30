@@ -1,6 +1,3 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
 import { GallerySlider } from "@/components/layouts/gallery-slider";
 import { LocationsSection } from "@/components/layouts/locations-section";
 import { HeroSection } from "@/components/layouts/hero/hero-section";
@@ -16,10 +13,7 @@ import { SiteNavbar } from "@/components/layouts/site-navbar";
 import { getMarketingNavLinks } from "@/config/navigation";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import PlayerHero from "@/components/player/playerid/PlayerHero";
-import PlayerDashboard from "@/components/player/playerid/PlayerDashboard";
-import PlayerDetails from "@/components/player/playerid/PlayerDetails";
-import PlayerReports from "@/components/player/playerid/PlayerReports";
+import { PlayerDashboardView } from "@/components/player/PlayerDashboardView";
 import type { SearchState } from "@/app/(player)/player/actions";
 import type { Player } from "@/types/player";
 import type { Report } from "@/types/reports";
@@ -55,25 +49,12 @@ export function HomePage({
   const navLinks = getMarketingNavLinks(dictionary);
 
   if (playerDashboard) {
-    const { player, reports } = playerDashboard;
-
     return (
-      <main className="min-h-screen bg-slate-50">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
-          <Link
-            href="/"
-            className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-green-700 transition hover:text-green-900"
-          >
-            <ArrowRight className="size-4" aria-hidden />
-            العودة للرئيسية / البحث عن لاعب آخر
-          </Link>
-
-          <PlayerHero player={player} reportsCount={reports.length} />
-          <PlayerDashboard reportsCount={reports.length} />
-          <PlayerDetails player={player} />
-          <PlayerReports playerCode={player.player_code} reports={reports} />
-        </div>
-      </main>
+      <PlayerDashboardView
+        player={playerDashboard.player}
+        reports={playerDashboard.reports}
+        backHref="/"
+      />
     );
   }
 

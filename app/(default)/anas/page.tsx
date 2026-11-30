@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { AnasHero } from "@/components/layouts/anas/anas-hero";
 import { PlayerAccessSection } from "@/components/layouts/player-access-section";
@@ -11,10 +9,7 @@ import { SiteNavbar } from "@/components/layouts/site-navbar";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { searchPlayer } from "@/app/(player)/player/actions";
 import { getPlayer } from "@/services/players";
-import PlayerHero from "@/components/player/playerid/PlayerHero";
-import PlayerDashboard from "@/components/player/playerid/PlayerDashboard";
-import PlayerDetails from "@/components/player/playerid/PlayerDetails";
-import PlayerReports from "@/components/player/playerid/PlayerReports";
+import { PlayerDashboardView } from "@/components/player/PlayerDashboardView";
 import type { Player } from "@/types/player";
 import type { Report } from "@/types/reports";
 
@@ -75,25 +70,13 @@ export default async function AnasPage({
 
   // If a player code is searched, render their complete reports dashboard
   if (playerDashboard) {
-    const { player, reports } = playerDashboard;
-
     return (
-      <main className="min-h-screen bg-slate-50">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
-          <Link
-            href="/anas"
-            className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-green-700 transition hover:text-green-900"
-          >
-            <ArrowRight className="size-4" aria-hidden />
-            العودة لصفحة كابتن أحمد سمرة وأنس / البحث عن لاعب آخر
-          </Link>
-
-          <PlayerHero player={player} reportsCount={reports.length} />
-          <PlayerDashboard reportsCount={reports.length} />
-          <PlayerDetails player={player} />
-          <PlayerReports playerCode={player.player_code} reports={reports} />
-        </div>
-      </main>
+      <PlayerDashboardView
+        player={playerDashboard.player}
+        reports={playerDashboard.reports}
+        backHref="/anas"
+        backLabel="العودة لصفحة كابتن أحمد سمرة وأنس / البحث عن لاعب آخر"
+      />
     );
   }
 
