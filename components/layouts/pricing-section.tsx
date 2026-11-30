@@ -26,9 +26,9 @@ type PricingSectionProps = {
 };
 
 const planIcons: LucideIcon[] = [
-  Target,   // 0: Assessment
-  Zap,      // 1: Private Session (Hero)
-  Users,    // 2: Academy
+  Zap,      // 0: Private Session (Hero / Most Popular)
+  Target,   // 1: Assessment Session
+  Users,    // 2: Academy Membership
   Trophy,   // 3: Rally / Match
   FileText, // 4: Technical Reports
 ];
@@ -38,8 +38,8 @@ export function PricingSection({ content, locale = "ar" }: PricingSectionProps) 
   const isRtl = locale === "ar";
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
-  const topPlans = content.items.slice(0, 3);
-  const bottomPlans = content.items.slice(3, 5);
+  const firstPlan = content.items[0];
+  const otherPlans = content.items.slice(1);
 
   return (
     <section
@@ -67,68 +67,94 @@ export function PricingSection({ content, locale = "ar" }: PricingSectionProps) 
           </p>
         </div>
 
-        {/* Top Row: 3 Core Plans */}
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-3 lg:items-stretch lg:gap-8">
-          {topPlans.map((plan, idx) => {
-            const Icon = planIcons[idx] ?? Target;
-            const isPopular = plan.popular;
+        {/* Collapsed View: First Plan Only (Private 1-on-1 Session) */}
+        {!showAllPlans && firstPlan && (
+          <div className="mx-auto mt-12 max-w-lg lg:mt-16">
+            <PricingCard
+              plan={firstPlan}
+              icon={planIcons[0] ?? Zap}
+              isPopular={firstPlan.popular}
+              ArrowIcon={ArrowIcon}
+              isRtl={isRtl}
+              ctaText={firstPlan.popular ? content.ctaPopular : content.ctaText}
+            />
 
-            return (
-              <PricingCard
-                key={plan.name}
-                plan={plan}
-                icon={Icon}
-                isPopular={isPopular}
-                ArrowIcon={ArrowIcon}
-                isRtl={isRtl}
-                ctaText={isPopular ? content.ctaPopular : content.ctaText}
-              />
-            );
-          })}
-        </div>
-
-        {/* Toggle Show More Plans Button */}
-        {bottomPlans.length > 0 && (
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowAllPlans(!showAllPlans)}
-              className="group inline-flex items-center gap-2 rounded-2xl border-2 border-emerald-600/30 bg-white dark:bg-slate-900 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-md hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
-            >
-              <span>
-                {showAllPlans
-                  ? (isRtl ? "عرض باقات أقل" : "Show Fewer Plans")
-                  : (isRtl ? "عرض المزيد من الباقات المتخصصة (+2)" : "Show More Plans (+2)")}
-              </span>
-              <ChevronDown
-                className={cn(
-                  "size-4 text-emerald-600 dark:text-emerald-400 transition-transform duration-300",
-                  showAllPlans && "rotate-180"
-                )}
-              />
-            </button>
+            {/* Toggle Show More Plans Button */}
+            {otherPlans.length > 0 && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllPlans(true)}
+                  className="group inline-flex items-center gap-2 rounded-2xl border-2 border-emerald-600/30 bg-white dark:bg-slate-900 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-md hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+                >
+                  <span>
+                    {isRtl
+                      ? `عرض المزيد من الباقات والأسعار (+${otherPlans.length})`
+                      : `Show More Plans & Pricing (+${otherPlans.length})`}
+                  </span>
+                  <ChevronDown className="size-4 text-emerald-600 dark:text-emerald-400 transition-transform duration-300" />
+                </button>
+              </div>
+            )}
           </div>
         )}
 
-        {/* Bottom Row: 2 Specialized Plans (Visible when expanded) */}
-        {showAllPlans && bottomPlans.length > 0 && (
-          <div className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-8 lg:gap-8 animate-in fade-in-50 duration-500">
-            {bottomPlans.map((plan, idx) => {
-              const actualIndex = idx + 3;
-              const Icon = planIcons[actualIndex] ?? Trophy;
+        {/* Expanded View: All Plans */}
+        {showAllPlans && (
+          <div className="mt-12 space-y-6 lg:mt-16 lg:space-y-8 animate-in fade-in-50 duration-500">
+            {/* Top Row: 3 Core Plans */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch lg:gap-8">
+              {content.items.slice(0, 3).map((plan, idx) => {
+                const Icon = planIcons[idx] ?? Zap;
+                const isPopular = plan.popular;
 
-              return (
-                <PricingCard
-                  key={plan.name}
-                  plan={plan}
-                  icon={Icon}
-                  isPopular={false}
-                  ArrowIcon={ArrowIcon}
-                  isRtl={isRtl}
-                  ctaText={content.ctaText}
-                />
-              );
-            })}
+                return (
+                  <PricingCard
+                    key={plan.name}
+                    plan={plan}
+                    icon={Icon}
+                    isPopular={isPopular}
+                    ArrowIcon={ArrowIcon}
+                    isRtl={isRtl}
+                    ctaText={isPopular ? content.ctaPopular : content.ctaText}
+                  />
+                );
+              })}
+            </div>
+
+            {/* Bottom Row: 2 Specialized Plans */}
+            {content.items.length > 3 && (
+              <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+                {content.items.slice(3).map((plan, idx) => {
+                  const actualIndex = idx + 3;
+                  const Icon = planIcons[actualIndex] ?? Trophy;
+
+                  return (
+                    <PricingCard
+                      key={plan.name}
+                      plan={plan}
+                      icon={Icon}
+                      isPopular={plan.popular}
+                      ArrowIcon={ArrowIcon}
+                      isRtl={isRtl}
+                      ctaText={plan.popular ? content.ctaPopular : content.ctaText}
+                    />
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Collapse Button when Expanded */}
+            <div className="mt-8 flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAllPlans(false)}
+                className="group inline-flex items-center gap-2 rounded-2xl border-2 border-emerald-600/30 bg-white dark:bg-slate-900 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-md hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+              >
+                <span>{isRtl ? "عرض باقات أقل" : "Show Fewer Plans"}</span>
+                <ChevronDown className="size-4 text-emerald-600 dark:text-emerald-400 rotate-180 transition-transform duration-300" />
+              </button>
+            </div>
           </div>
         )}
 

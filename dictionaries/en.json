@@ -180,20 +180,6 @@
     "ctaPopular": "Get Started Now",
     "items": [
       {
-        "name": "Assessment Session",
-        "price": "EGP 1,000",
-        "currency": "",
-        "period": "Full practical assessment",
-        "badge": "Ideal Starting Point",
-        "popular": false,
-        "description": "On-court skill analysis to pinpoint exact technical strengths and development areas.",
-        "features": [
-          "Complete on-court stroke and movement testing",
-          "Analysis of tactical and technical strengths",
-          "Clear recommendations for your optimal training path"
-        ]
-      },
-      {
         "name": "Private Coaching (1-on-1)",
         "price": "EGP 1,200",
         "currency": "",
@@ -206,6 +192,20 @@
           "Stroke mechanics and precise footwork correction",
           "Tactical simulation of actual match scenarios",
           "Immediate on-court guidance and live feedback"
+        ]
+      },
+      {
+        "name": "Assessment Session",
+        "price": "EGP 1,000",
+        "currency": "",
+        "period": "Full practical assessment",
+        "badge": "Ideal Starting Point",
+        "popular": false,
+        "description": "On-court skill analysis to pinpoint exact technical strengths and development areas.",
+        "features": [
+          "Complete on-court stroke and movement testing",
+          "Analysis of tactical and technical strengths",
+          "Clear recommendations for your optimal training path"
         ]
       },
       {
