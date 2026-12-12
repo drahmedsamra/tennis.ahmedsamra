@@ -23,8 +23,12 @@ type Props = {
 export default function PlayerDetails({
   player,
 }: Props) {
-  const dominance =
-    player.dominant_hand === player.dominant_eye;
+  const hand = player.dominant_hand?.trim().toLowerCase();
+  const eye = player.dominant_eye?.trim().toLowerCase();
+  const hasBothSides =
+    (hand === "right" || hand === "left") &&
+    (eye === "right" || eye === "left");
+  const isSameDominance = hasBothSides ? hand === eye : null;
 
   return (
     <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -87,23 +91,27 @@ export default function PlayerDetails({
               </p>
 
               <p className="text-base font-semibold text-slate-900">
-                {dominance
-                  ? "Same Dominance"
-                  : "Cross Dominance"}
+                {isSameDominance === null
+                  ? ""
+                  : isSameDominance
+                    ? "Same Dominance"
+                    : "Cross Dominance"}
               </p>
             </div>
 
           </div>
 
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-bold ${
-              dominance
-                ? "bg-green-100 text-green-700"
-                : "bg-orange-100 text-orange-700"
-            }`}
-          >
-            {dominance ? "Same" : "Cross"}
-          </span>
+          {isSameDominance !== null && (
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-bold ${
+                isSameDominance
+                  ? "bg-green-100 text-green-700"
+                  : "bg-orange-100 text-orange-700"
+              }`}
+            >
+              {isSameDominance ? "Same" : "Cross"}
+            </span>
+          )}
 
         </div>
 
