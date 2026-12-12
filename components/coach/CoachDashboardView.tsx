@@ -5,12 +5,14 @@ import {
   ChevronLeft,
   FilePlus,
   FileText,
+  LogOut,
   Plus,
   UserPlus,
   Users,
   Video,
 } from "lucide-react";
 
+import { logoutCoach } from "@/app/(auth)/coach/login/actions";
 import type { CoachDashboardData } from "@/services/dashboard";
 
 type CoachDashboardViewProps = {
@@ -141,13 +143,24 @@ export default function CoachDashboardView({
           </div>
         </div>
 
-        <Link
-          href="/coach/reports/new"
-          className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
-        >
-          <FilePlus className="h-4 w-4" />
-          تقرير / سيشن جديد
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/coach/reports/new"
+            className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
+          >
+            <FilePlus className="h-4 w-4" />
+            تقرير / سيشن جديد
+          </Link>
+          <form action={logoutCoach} className="lg:hidden">
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-600 transition hover:bg-red-50 hover:text-red-600"
+            >
+              <LogOut className="h-4 w-4" />
+              خروج
+            </button>
+          </form>
+        </div>
       </header>
 
       {error ? (

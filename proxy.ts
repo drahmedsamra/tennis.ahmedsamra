@@ -1,12 +1,58 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (pathname === "/ar" || pathname.startsWith("/ar/")) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = pathname.replace(/^\/ar/, "") || "/";
     return NextResponse.redirect(redirectUrl);
+  }
+
+  if (pathname === "/coach" || pathname.startsWith("/coach/")) {
+    let response = NextResponse.next({ request });
+
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+      {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value }) =>
+              request.cookies.set(name, value),
+            );
+            response = NextResponse.next({ request });
+            cookiesToSet.forEach(({ name, value, options }) =>
+              response.cookies.set(name, value, options),
+            );
+          },
+        },
+      },
+    );
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    const isLoginPage = pathname === "/coach/login";
+
+    if (!user && !isLoginPage) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/coach/login";
+      return NextResponse.redirect(loginUrl);
+    }
+
+    if (user && isLoginPage) {
+      const coachUrl = request.nextUrl.clone();
+      coachUrl.pathname = "/coach";
+      return NextResponse.redirect(coachUrl);
+    }
+
+    return response;
   }
 
   return NextResponse.next();

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogOut } from "lucide-react";
 
+import { logoutCoach } from "@/app/(auth)/coach/login/actions";
 import { cn } from "@/lib/utils";
 import { coachNavItems, isCoachNavActive } from "@/components/coach/nav-config";
 import { BrandLogo } from "@/components/common/brand-logo";
@@ -39,7 +41,16 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="border-t border-slate-800 p-4">
+      <div className="space-y-3 border-t border-slate-800 p-4">
+        <form action={logoutCoach}>
+          <button
+            type="submit"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-300 transition hover:bg-red-600/20 hover:text-red-300"
+          >
+            <LogOut className="h-4 w-4" />
+            تسجيل الخروج
+          </button>
+        </form>
         <p className="text-center text-xs text-slate-500">
           Ahmed Samra Tennis
         </p>

@@ -5,10 +5,21 @@ import {
   COACH_AI_TOOLS,
   executeCoachAiTool,
 } from "@/lib/coach-ai-tools";
+import { createClient } from "@/lib/supabase/server";
 
 const GEMINI_MODEL = "gemini-3.5-flash";
 
 export async function POST(req: Request) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return NextResponse.json(
+      { error: "غير مصرح. يرجى تسجيل الدخول كمدرب أولاً." },
+      { status: 401 },
+    );
+  }
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
