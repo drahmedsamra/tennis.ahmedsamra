@@ -1,13 +1,34 @@
 import Link from "next/link";
 import { Plus, Users } from "lucide-react";
 
-import { getPlayers } from "@/services/players";
+import { createClient } from "@/lib/supabase/server";
 import PlayersTable from "@/components/coach/PlayersTable";
 
 export const dynamic = "force-dynamic";
 
 export default async function PlayersPage() {
-  const players = await getPlayers();
+  const supabase = await createClient();
+  const { data: rawPlayers } = await supabase
+    .from("players")
+    .select("*, player_reports(sessions_count)")
+    .order("preferred_name_ar");
+
+  const players = (rawPlayers ?? []).map((row) => {
+    const { player_reports, ...player } = row as typeof row & {
+      player_reports?: { sessions_count?: number | null }[] | null;
+    };
+    const reportsList = (player_reports ?? []) as {
+      sessions_count?: number | null;
+    }[];
+    const total = reportsList.reduce(
+      (sum, r) => sum + (Number(r.sessions_count) || 1),
+      0,
+    );
+    return {
+      ...player,
+      sessions_total: Math.round(total * 10) / 10,
+    };
+  });
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
