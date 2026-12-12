@@ -2,6 +2,7 @@ import {
   FileText,
   Images,
   LayoutDashboard,
+  Sparkles,
   UserPlus,
   Users,
   Video,
@@ -58,6 +59,12 @@ export const coachNavItems: CoachNavItem[] = [
     shortTitle: "الدفع",
     href: "/coach/payment-methods",
     icon: Wallet,
+  },
+  {
+    title: "المساعد الذكي",
+    shortTitle: "الذكي",
+    href: "/coach/ai",
+    icon: Sparkles,
   },
 ];
 
