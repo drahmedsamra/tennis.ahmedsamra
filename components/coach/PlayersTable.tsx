@@ -85,12 +85,16 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                         {age ? ` (${age} سنة)` : ""}
                         {player.primary_club ? ` · ${player.primary_club}` : ""}
                         {player.session_price != null ? ` · السيشن ${player.session_price} ج` : ""}
-                        {` · ${player.reports_count ?? 0} تقرير`}
                       </p>
                     </div>
-                    <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700">
-                      {player.player_code}
-                    </span>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="rounded-lg bg-sky-50 px-2 py-1 text-xs font-bold text-sky-700">
+                        {player.reports_count ?? 0} تقارير
+                      </span>
+                      <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700">
+                        {player.player_code}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2 border-t border-slate-100 pt-3">
