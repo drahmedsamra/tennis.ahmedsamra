@@ -46,8 +46,8 @@ export async function PlayerDashboardView({
         <PlayerHero player={player} reportsCount={reports.length} />
         <PlayerDashboard reportsCount={reports.length} />
         <PlayerDetails player={player} />
-        <PlayerBilling packages={packages} reports={reports} />
         <PlayerReports playerCode={player.player_code} reports={reports} />
+        <PlayerBilling packages={packages} reports={reports} />
       </div>
     </main>
   );

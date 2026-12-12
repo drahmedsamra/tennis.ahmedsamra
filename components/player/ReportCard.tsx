@@ -66,16 +66,15 @@ export default function ReportCard({
               )}
 
               {!inPackage && price != null && (
-                <div className="mt-2 flex items-center gap-2 text-sm">
-                  <span className="font-bold text-slate-700">التكلفة: {price} ج.م</span>
+                <div className="mt-2 flex items-center gap-2 text-xs">
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
+                    className={`rounded-full px-3 py-1 font-bold ${
                       isPaid
                         ? "bg-emerald-100 text-emerald-700"
-                        : "bg-red-100 text-red-700"
+                        : "bg-amber-50 text-amber-700"
                     }`}
                   >
-                    {isPaid ? "مدفوع" : "غير مدفوع"}
+                    {price} ج · {isPaid ? "تم السداد" : "متبقي"}
                   </span>
                 </div>
               )}
