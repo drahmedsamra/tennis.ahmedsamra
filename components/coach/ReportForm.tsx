@@ -259,6 +259,36 @@ export default function ReportForm({
             />
           </div>
 
+          {/* السعر */}
+          <div>
+            <label className="mb-2 block text-sm font-bold text-slate-700">
+              سعر التقرير (جنيه)
+            </label>
+            <input
+              name="price"
+              type="number"
+              min="0"
+              step="0.01"
+              defaultValue={report?.price ?? ""}
+              placeholder="مثال: 500"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+            />
+          </div>
+
+          {/* حالة الدفع */}
+          <div className="flex items-center gap-3 pt-6">
+            <input
+              id="is_paid"
+              name="is_paid"
+              type="checkbox"
+              defaultChecked={report?.is_paid ?? false}
+              className="h-5 w-5 rounded-lg border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            />
+            <label htmlFor="is_paid" className="cursor-pointer text-sm font-bold text-slate-800">
+              تم دفع قيمة التقرير
+            </label>
+          </div>
+
           {/* حالة النشر */}
           <div className="flex items-center gap-3 pt-6">
             <input

@@ -7,6 +7,8 @@ type Report = {
   report_type: string | null;
   overall_rating: number | null;
   is_published: boolean;
+  price?: number | null;
+  is_paid?: boolean;
   players: {
     player_code: string;
     preferred_name_ar: string;
@@ -37,6 +39,10 @@ export default function ReportsTable({
 
             <th className="p-4 text-right">Published</th>
 
+            <th className="p-4 text-right">Price</th>
+
+            <th className="p-4 text-right">Payment</th>
+
             <th className="p-4 text-center">Actions</th>
           </tr>
         </thead>
@@ -45,7 +51,7 @@ export default function ReportsTable({
           {reports.length === 0 ? (
             <tr>
               <td
-                colSpan={7}
+                colSpan={9}
                 className="p-10 text-center text-gray-500"
               >
                 No reports found.
@@ -80,6 +86,22 @@ export default function ReportsTable({
 
                 <td className="p-4">
                   {report.is_published ? "✅" : "❌"}
+                </td>
+
+                <td className="p-4">
+                  {report.price != null ? `${report.price} ج.م` : "-"}
+                </td>
+
+                <td className="p-4">
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-bold ${
+                      report.is_paid
+                        ? "bg-emerald-100 text-emerald-700"
+                        : "bg-red-100 text-red-700"
+                    }`}
+                  >
+                    {report.is_paid ? "مدفوع" : "غير مدفوع"}
+                  </span>
                 </td>
 
                 <td className="p-4">

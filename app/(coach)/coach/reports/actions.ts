@@ -43,6 +43,10 @@ function buildReport(formData: FormData): NewReport {
     youtube_url: formData.get("youtube_url")?.toString().trim() || null,
     report_date: formData.get("report_date")?.toString() ?? "",
     is_published: formData.get("is_published") === "on",
+    price: formData.get("price")?.toString().trim()
+      ? Number(formData.get("price"))
+      : null,
+    is_paid: formData.get("is_paid") === "on",
   };
 }
 

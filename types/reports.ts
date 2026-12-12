@@ -23,6 +23,10 @@ export interface Report {
 
   is_published: boolean;
 
+  price: number | null;
+
+  is_paid: boolean;
+
   created_at: string;
 
   updated_at: string;
