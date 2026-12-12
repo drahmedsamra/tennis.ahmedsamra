@@ -1,3 +1,4 @@
+import PaymentMethodsButton from "@/components/player/PaymentMethodsButton";
 import {
   billingSummary,
   formatMoney,
@@ -5,6 +6,7 @@ import {
   packageRemaining,
 } from "@/lib/billing";
 import type { PlayerPackageWithUsage } from "@/types/packages";
+import type { PaymentMethod } from "@/types/payment-methods";
 
 type BillingReport = {
   id: string;
@@ -23,16 +25,21 @@ const statusUi = {
 export default function PlayerBilling({
   packages,
   reports,
+  paymentMethods = [],
 }: {
   packages: PlayerPackageWithUsage[];
   reports: BillingReport[];
+  paymentMethods?: PaymentMethod[];
 }) {
   const summary = billingSummary(packages, reports);
   if (packages.length === 0 && summary.singlesRemaining <= 0) return null;
 
   return (
     <section className="space-y-4" dir="rtl">
-      <h2 className="text-2xl font-bold text-slate-900">الباقات والرصيد</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-bold text-slate-900">الباقات والرصيد</h2>
+        <PaymentMethodsButton methods={paymentMethods} />
+      </div>
 
       {packages.map((pkg) => {
         const [label, cls] = statusUi[packagePaymentStatus(pkg)];
