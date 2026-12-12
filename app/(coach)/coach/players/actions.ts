@@ -14,7 +14,7 @@ import type { NewPlayer } from "@/types/player";
 function buildPlayer(formData: FormData): NewPlayer {
   return {
     player_code:
-      formData.get("player_code")?.toString().trim().toUpperCase() ?? "",
+      formData.get("player_code")?.toString().trim().toLowerCase() ?? "",
 
     egypt_tennis_id: formData.get("egypt_tennis_id")
       ? Number(formData.get("egypt_tennis_id"))

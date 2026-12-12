@@ -1,3 +1,5 @@
+"use client";
+
 import type { Player } from "@/types/player";
 
 type PlayerFormProps = {
@@ -30,10 +32,13 @@ export default function PlayerForm({
             <input
               name="player_code"
               type="text"
-              defaultValue={player?.player_code ?? ""}
-              placeholder="OM1"
+              defaultValue={player?.player_code?.toLowerCase() ?? ""}
+              onInput={(e) => {
+                e.currentTarget.value = e.currentTarget.value.toLowerCase();
+              }}
+              placeholder="om1"
               required
-              className="w-full rounded-xl border p-3"
+              className="w-full rounded-xl border p-3 font-mono lowercase"
             />
           </div>
 

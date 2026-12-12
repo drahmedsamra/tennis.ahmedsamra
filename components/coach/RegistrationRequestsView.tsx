@@ -779,7 +779,7 @@ export function RegistrationRequestsView({
                       type="text"
                       placeholder="الكود (اختياري/تلقائي)"
                       value={customCodeInput}
-                      onChange={(e) => setCustomCodeInput(e.target.value.toUpperCase())}
+                      onChange={(e) => setCustomCodeInput(e.target.value.toLowerCase())}
                       className="h-9 w-36 rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-xs uppercase text-slate-800 placeholder:normal-case placeholder:text-[10px] focus:border-emerald-500 focus:outline-hidden"
                     />
                     <button

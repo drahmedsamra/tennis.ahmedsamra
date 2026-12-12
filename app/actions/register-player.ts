@@ -66,7 +66,7 @@ export async function submitPlayerRegistration(
     const egyptTennisId =
       formData.get("egypt_tennis_id")?.toString().trim() || null;
     const preferredPlayerCode =
-      formData.get("preferred_player_code")?.toString().trim().toUpperCase() || null;
+      formData.get("preferred_player_code")?.toString().trim().toLowerCase() || null;
     const whatsappNumber =
       formData.get("whatsapp_number")?.toString().trim() || null;
     const email = formData.get("email")?.toString().trim() || null;

@@ -55,7 +55,7 @@ export async function convertRequestToPlayerAction(
       ""
     )
       .trim()
-      .toUpperCase();
+      .toLowerCase();
 
     // Check existing codes to prevent duplicate
     const { data: existingPlayers } = await supabase
@@ -63,15 +63,15 @@ export async function convertRequestToPlayerAction(
       .select("player_code");
 
     const takenCodes = new Set(
-      (existingPlayers || []).map((p) => p.player_code?.toUpperCase())
+      (existingPlayers || []).map((p) => p.player_code?.toLowerCase())
     );
 
     if (!finalCode) {
-      // Auto generate random AS-XXXX
+      // Auto generate random as-XXXX
       let attempts = 0;
       do {
         const randNum = Math.floor(1000 + Math.random() * 9000);
-        finalCode = `AS-${randNum}`;
+        finalCode = `as-${randNum}`;
         attempts++;
       } while (takenCodes.has(finalCode) && attempts < 50);
     } else if (takenCodes.has(finalCode)) {
