@@ -13,8 +13,10 @@ const inputCls =
 
 export default function PaymentMethodsManager({
   methods,
+  isAdmin = false,
 }: {
   methods: PaymentMethod[];
+  isAdmin?: boolean;
 }) {
   return (
     <div className="space-y-6">
@@ -136,15 +138,17 @@ export default function PaymentMethodsManager({
                         {method.is_active ? "إخفاء" : "تفعيل"}
                       </button>
                     </form>
-                    <form action={removePaymentMethod.bind(null, method.id)}>
-                      <button
-                        title="حذف"
-                        className="inline-flex items-center gap-1 rounded-xl bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        حذف
-                      </button>
-                    </form>
+                    {isAdmin && (
+                      <form action={removePaymentMethod.bind(null, method.id)}>
+                        <button
+                          title="حذف"
+                          className="inline-flex items-center gap-1 rounded-xl bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          حذف
+                        </button>
+                      </form>
+                    )}
                   </div>
                 </div>
 

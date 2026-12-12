@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { requireAdminCoach } from "@/lib/coach-auth";
 import {
   createPackage,
   deletePackage,
@@ -49,6 +50,7 @@ export async function markPackageFullyPaid(
 }
 
 export async function removePackage(packageId: string, playerId: string) {
+  await requireAdminCoach();
   await deletePackage(packageId);
   revalidatePath(`/coach/players/${playerId}`);
 }

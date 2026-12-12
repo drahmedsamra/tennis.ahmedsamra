@@ -1,12 +1,16 @@
 import { Wallet } from "lucide-react";
 
 import PaymentMethodsManager from "@/components/coach/PaymentMethodsManager";
+import { requireCoach } from "@/lib/coach-auth";
 import { getPaymentMethods } from "@/services/payment-methods";
 
 export const dynamic = "force-dynamic";
 
 export default async function PaymentMethodsPage() {
-  const methods = await getPaymentMethods(false);
+  const [coach, methods] = await Promise.all([
+    requireCoach(),
+    getPaymentMethods(false),
+  ]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -22,7 +26,10 @@ export default async function PaymentMethodsPage() {
         </div>
       </header>
 
-      <PaymentMethodsManager methods={methods} />
+      <PaymentMethodsManager
+        methods={methods}
+        isAdmin={coach.role === "admin"}
+      />
     </div>
   );
 }

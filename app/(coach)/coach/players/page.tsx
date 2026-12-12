@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Plus, Users } from "lucide-react";
 
+import { requireCoach } from "@/lib/coach-auth";
 import { createClient } from "@/lib/supabase/server";
 import PlayersTable from "@/components/coach/PlayersTable";
 
 export const dynamic = "force-dynamic";
 
 export default async function PlayersPage() {
+  const coach = await requireCoach();
   const supabase = await createClient();
   const { data: rawPlayers } = await supabase
     .from("players")
@@ -61,7 +63,10 @@ export default async function PlayersPage() {
         </Link>
       </header>
 
-      <PlayersTable players={players} />
+      <PlayersTable
+        players={players}
+        isAdmin={coach.role === "admin"}
+      />
     </div>
   );
 }

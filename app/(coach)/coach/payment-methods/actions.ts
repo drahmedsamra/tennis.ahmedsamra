@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { requireAdminCoach } from "@/lib/coach-auth";
 import {
   createPaymentMethod,
   deletePaymentMethod,
@@ -58,6 +59,7 @@ export async function togglePaymentMethod(id: string, currentActive: boolean) {
 }
 
 export async function removePaymentMethod(id: string) {
+  await requireAdminCoach();
   await deletePaymentMethod(id);
   revalidateAll();
 }

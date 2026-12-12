@@ -509,6 +509,9 @@ export async function executeCoachAiTool(
     }
 
     case "delete_player": {
+      if (coach.role !== "admin") {
+        return { result: { error: "غير مصرح: حذف اللاعبين متاح للأدمن فقط." } };
+      }
       const guard = confirmGuard(args.confirmed);
       if (guard) return guard;
       await deletePlayer(String(args.player_id ?? ""));
@@ -645,6 +648,9 @@ export async function executeCoachAiTool(
     }
 
     case "delete_package": {
+      if (coach.role !== "admin") {
+        return { result: { error: "غير مصرح: حذف الباكدجات متاح للأدمن فقط." } };
+      }
       const guard = confirmGuard(args.confirmed);
       if (guard) return guard;
       await deletePackage(String(args.package_id ?? ""));
@@ -726,6 +732,9 @@ export async function executeCoachAiTool(
     }
 
     case "delete_payment_method": {
+      if (coach.role !== "admin") {
+        return { result: { error: "غير مصرح: حذف طرق الدفع متاح للأدمن فقط." } };
+      }
       const guard = confirmGuard(args.confirmed);
       if (guard) return guard;
       await deletePaymentMethod(String(args.id ?? ""));

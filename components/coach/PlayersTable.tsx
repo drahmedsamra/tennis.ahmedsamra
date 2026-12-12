@@ -26,7 +26,13 @@ function calcAge(birthYear: number) {
   return age >= 4 && age <= 80 ? age : null;
 }
 
-export default function PlayersTable({ players }: { players: PlayerRow[] }) {
+export default function PlayersTable({
+  players,
+  isAdmin = false,
+}: {
+  players: PlayerRow[];
+  isAdmin?: boolean;
+}) {
   const [query, setQuery] = useState("");
   const [scoutingPlayer, setScoutingPlayer] = useState<{
     id: string;
@@ -152,7 +158,9 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                       <Pencil className="h-3.5 w-3.5" />
                       تعديل
                     </Link>
-                    <DeletePlayerButton playerId={player.id} playerName={fullName} />
+                    {isAdmin && (
+                      <DeletePlayerButton playerId={player.id} playerName={fullName} />
+                    )}
                   </div>
                 </article>
               );
@@ -277,7 +285,9 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </Link>
-                          <DeletePlayerButton playerId={player.id} playerName={fullName} />
+                          {isAdmin && (
+                            <DeletePlayerButton playerId={player.id} playerName={fullName} />
+                          )}
                         </div>
                       </td>
                     </tr>

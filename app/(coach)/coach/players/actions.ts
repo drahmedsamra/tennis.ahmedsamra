@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { requireAdminCoach } from "@/lib/coach-auth";
 import {
   createPlayer,
   deletePlayer as deletePlayerService,
@@ -87,6 +88,7 @@ export async function updatePlayer(
 }
 
 export async function removePlayer(playerId: string, redirectTo?: string) {
+  await requireAdminCoach();
   await deletePlayerService(playerId);
 
   revalidatePath("/coach/players");

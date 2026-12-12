@@ -23,9 +23,11 @@ const statusUi = {
 export default function PackagesManager({
   playerId,
   packages,
+  isAdmin = false,
 }: {
   playerId: string;
   packages: PlayerPackageWithUsage[];
+  isAdmin?: boolean;
 }) {
   return (
     <section className="space-y-6 rounded-2xl bg-white p-8 shadow" dir="rtl">
@@ -83,11 +85,13 @@ export default function PackagesManager({
                       </button>
                     </form>
                   )}
-                  <form action={removePackage.bind(null, pkg.id, playerId)}>
-                    <button className="rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-100">
-                      حذف الباكدج
-                    </button>
-                  </form>
+                  {isAdmin && (
+                    <form action={removePackage.bind(null, pkg.id, playerId)}>
+                      <button className="rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-100">
+                        حذف الباكدج
+                      </button>
+                    </form>
+                  )}
                 </div>
               </div>
             );
