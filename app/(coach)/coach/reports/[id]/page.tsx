@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getReportById } from "@/services/reports";
 import { getVideosByReportId } from "@/services/videos";
 import { YouTubeEmbed } from "@/components/common/youtube-embed";
+import DeleteReportButton from "@/components/coach/DeleteReportButton";
 import { ArrowRight, Edit, Film, Plus, Video as VideoIcon } from "lucide-react";
 
 type Props = {
@@ -51,6 +52,13 @@ export default async function ReportPage({ params }: Props) {
             <Edit className="h-4 w-4" />
             تعديل التقرير
           </Link>
+          <DeleteReportButton
+            reportId={id}
+            playerId={report.player_id}
+            redirectTo="/coach/reports"
+            label="حذف"
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-red-50 px-4 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-100 disabled:opacity-50"
+          />
         </div>
       </div>
 

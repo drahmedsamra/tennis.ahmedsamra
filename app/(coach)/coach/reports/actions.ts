@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   createReport,
+  deleteReport as deleteReportService,
   updateReport as updateReportService,
 } from "@/services/reports";
 import { syncReportVideos, type SyncVideoInput } from "@/services/videos";
@@ -112,4 +113,25 @@ export async function toggleReportPaid(
   }
   revalidatePath("/");
   revalidatePath("/anas");
+}
+
+export async function removeReport(
+  reportId: string,
+  playerId?: string,
+  redirectTo?: string,
+) {
+  await deleteReportService(reportId);
+
+  revalidatePath("/coach/reports");
+  revalidatePath("/coach/videos");
+  revalidatePath("/coach");
+  if (playerId) {
+    revalidatePath(`/coach/players/${playerId}`);
+  }
+  revalidatePath("/");
+  revalidatePath("/anas");
+
+  if (redirectTo) {
+    redirect(redirectTo);
+  }
 }

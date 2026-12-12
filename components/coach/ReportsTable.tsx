@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CalendarDays, Eye, FileText, Pencil, Search } from "lucide-react";
 
 import ToggleReportPaidButton from "@/components/coach/ToggleReportPaidButton";
+import DeleteReportButton from "@/components/coach/DeleteReportButton";
 
 type ReportRow = {
   id: string;
@@ -185,6 +186,10 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                     <Pencil className="h-3.5 w-3.5" />
                     تعديل
                   </Link>
+                  <DeleteReportButton
+                    reportId={report.id}
+                    playerId={report.players?.id}
+                  />
                 </div>
               </article>
             ))}
@@ -285,6 +290,10 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                           <Pencil className="h-3.5 w-3.5" />
                           تعديل
                         </Link>
+                        <DeleteReportButton
+                          reportId={report.id}
+                          playerId={report.players?.id}
+                        />
                       </div>
                     </td>
                   </tr>

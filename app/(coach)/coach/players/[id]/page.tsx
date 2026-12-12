@@ -13,6 +13,7 @@ import {
 
 import PackagesManager from "@/components/coach/PackagesManager";
 import ToggleReportPaidButton from "@/components/coach/ToggleReportPaidButton";
+import DeleteReportButton from "@/components/coach/DeleteReportButton";
 import { createClient } from "@/lib/supabase/server";
 import { getPackages } from "@/services/packages";
 import { getPlayerById } from "@/services/players";
@@ -251,6 +252,10 @@ export default async function PlayerPage({ params }: Props) {
                   >
                     تعديل
                   </Link>
+                  <DeleteReportButton
+                    reportId={report.id}
+                    playerId={player.id}
+                  />
                 </div>
               </div>
             ))}
