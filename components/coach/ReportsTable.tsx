@@ -9,6 +9,7 @@ type Report = {
   is_published: boolean;
   price?: number | null;
   is_paid?: boolean;
+  package_id?: string | null;
   players: {
     player_code: string;
     preferred_name_ar: string;
@@ -39,7 +40,7 @@ export default function ReportsTable({
 
             <th className="p-4 text-right">Published</th>
 
-            <th className="p-4 text-right">Price</th>
+            <th className="p-4 text-right">التكلفة</th>
 
             <th className="p-4 text-right">Payment</th>
 
@@ -89,10 +90,11 @@ export default function ReportsTable({
                 </td>
 
                 <td className="p-4">
-                  {report.price != null ? `${report.price} ج.م` : "-"}
+                  {report.package_id ? "ضمن باكدج" : report.price != null ? `${report.price} ج.م` : "-"}
                 </td>
 
                 <td className="p-4">
+                  {report.package_id ? "-" : (
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-bold ${
                       report.is_paid
@@ -102,6 +104,7 @@ export default function ReportsTable({
                   >
                     {report.is_paid ? "مدفوع" : "غير مدفوع"}
                   </span>
+                  )}
                 </td>
 
                 <td className="p-4">

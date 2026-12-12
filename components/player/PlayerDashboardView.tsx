@@ -5,6 +5,8 @@ import PlayerHero from "@/components/player/playerid/PlayerHero";
 import PlayerDashboard from "@/components/player/playerid/PlayerDashboard";
 import PlayerDetails from "@/components/player/playerid/PlayerDetails";
 import PlayerReports from "@/components/player/playerid/PlayerReports";
+import PlayerBilling from "@/components/player/PlayerBilling";
+import { getPackages } from "@/services/packages";
 import type { Player } from "@/types/player";
 import type { Report } from "@/types/reports";
 
@@ -20,12 +22,14 @@ export type PlayerDashboardViewProps = {
  * Used when a player logs in via code on the homepage, partner pages (/anas),
  * or directly on the dedicated player route (/player/[id]).
  */
-export function PlayerDashboardView({
+export async function PlayerDashboardView({
   player,
   reports,
   backHref = "/",
   backLabel = "العودة للرئيسية / البحث عن لاعب آخر",
 }: PlayerDashboardViewProps) {
+  const packages = await getPackages(player.id).catch(() => []);
+
   return (
     <main className="min-h-screen bg-slate-50">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
@@ -42,6 +46,7 @@ export function PlayerDashboardView({
         <PlayerHero player={player} reportsCount={reports.length} />
         <PlayerDashboard reportsCount={reports.length} />
         <PlayerDetails player={player} />
+        <PlayerBilling packages={packages} reports={reports} />
         <PlayerReports playerCode={player.player_code} reports={reports} />
       </div>
     </main>

@@ -1,6 +1,7 @@
 import ReportForm from "@/components/coach/ReportForm";
 import { getReportById } from "@/services/reports";
 import { getPlayers } from "@/services/players";
+import { getPackages } from "@/services/packages";
 import { getVideosByReportId } from "@/services/videos";
 import { updateReport } from "../../actions";
 
@@ -15,10 +16,11 @@ type Props = {
 export default async function EditReportPage({ params }: Props) {
   const { id } = await params;
 
-  const [report, players, existingVideos] = await Promise.all([
+  const [report, players, existingVideos, packages] = await Promise.all([
     getReportById(id),
     getPlayers(),
     getVideosByReportId(id),
+    getPackages(),
   ]);
 
   return (
@@ -35,6 +37,7 @@ export default async function EditReportPage({ params }: Props) {
       <ReportForm
         report={report}
         players={players}
+        packages={packages}
         initialVideos={existingVideos}
         action={updateReport.bind(null, id)}
       />

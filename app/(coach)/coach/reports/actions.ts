@@ -43,10 +43,13 @@ function buildReport(formData: FormData): NewReport {
     youtube_url: formData.get("youtube_url")?.toString().trim() || null,
     report_date: formData.get("report_date")?.toString() ?? "",
     is_published: formData.get("is_published") === "on",
-    price: formData.get("price")?.toString().trim()
-      ? Number(formData.get("price"))
-      : null,
-    is_paid: formData.get("is_paid") === "on",
+    package_id: formData.get("package_id")?.toString() || null,
+    // Cost / paid status only apply to single sessions (not inside a package)
+    price:
+      !formData.get("package_id") && formData.get("price")?.toString().trim()
+        ? Number(formData.get("price"))
+        : null,
+    is_paid: !formData.get("package_id") && formData.get("is_paid") === "on",
   };
 }
 

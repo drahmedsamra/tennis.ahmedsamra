@@ -13,6 +13,7 @@ type Props = {
   date: string;
   price?: number | null;
   isPaid?: boolean;
+  inPackage?: boolean;
 };
 
 export default function ReportCard({
@@ -23,6 +24,7 @@ export default function ReportCard({
   date,
   price,
   isPaid,
+  inPackage,
 }: Props) {
   return (
     <Link
@@ -55,9 +57,17 @@ export default function ReportCard({
 
               </div>
 
-              {price != null && (
+              {inPackage && (
+                <div className="mt-2">
+                  <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-700">
+                    ضمن الباكدج
+                  </span>
+                </div>
+              )}
+
+              {!inPackage && price != null && (
                 <div className="mt-2 flex items-center gap-2 text-sm">
-                  <span className="font-bold text-slate-700">{price} ج.م</span>
+                  <span className="font-bold text-slate-700">التكلفة: {price} ج.م</span>
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-bold ${
                       isPaid

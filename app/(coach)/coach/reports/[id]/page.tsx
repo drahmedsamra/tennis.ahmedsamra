@@ -133,10 +133,10 @@ export default async function ReportPage({ params }: Props) {
       <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-6 md:p-8">
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl bg-slate-50 p-4">
-            <span className="text-xs text-slate-500">السعر / الدفع</span>
+            <span className="text-xs text-slate-500">التكلفة / الدفع</span>
             <p className="mt-1 flex items-center gap-2 font-bold text-slate-900">
-              {report.price != null ? `${report.price} ج.م` : "-"}
-              <span
+              {report.package_id ? "ضمن باكدج" : report.price != null ? `${report.price} ج.م` : "-"}
+              {!report.package_id && <span
                 className={`rounded-full px-2.5 py-0.5 text-xs ${
                   report.is_paid
                     ? "bg-emerald-100 text-emerald-700"
@@ -144,7 +144,7 @@ export default async function ReportPage({ params }: Props) {
                 }`}
               >
                 {report.is_paid ? "مدفوع" : "غير مدفوع"}
-              </span>
+              </span>}
             </p>
           </div>
           <div className="rounded-2xl bg-slate-50 p-4">

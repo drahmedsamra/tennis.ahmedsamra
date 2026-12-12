@@ -7,6 +7,7 @@ type Report = {
   report_date: string;
   price?: number | null;
   is_paid?: boolean;
+  package_id?: string | null;
 };
 
 type Props = {
@@ -46,6 +47,7 @@ export default function PlayerReports({
               date={report.report_date}
               price={report.price}
               isPaid={report.is_paid}
+              inPackage={Boolean(report.package_id)}
             />
 
           ))}

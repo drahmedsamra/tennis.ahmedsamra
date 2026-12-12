@@ -27,6 +27,8 @@ export interface Report {
 
   is_paid: boolean;
 
+  package_id: string | null;
+
   created_at: string;
 
   updated_at: string;

@@ -1,3 +1,5 @@
+import PackagesManager from "@/components/coach/PackagesManager";
+import { getPackages } from "@/services/packages";
 import { getPlayerById } from "@/services/players";
 
 type Props = {
@@ -11,7 +13,10 @@ export default async function PlayerPage({
 }: Props) {
   const { id } = await params;
 
-  const player = await getPlayerById(id);
+  const [player, packages] = await Promise.all([
+    getPlayerById(id),
+    getPackages(id),
+  ]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -67,6 +72,8 @@ export default async function PlayerPage({
         </p>
 
       </div>
+
+      <PackagesManager playerId={player.id} packages={packages} />
 
     </div>
   );

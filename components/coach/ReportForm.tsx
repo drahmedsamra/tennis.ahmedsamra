@@ -17,6 +17,7 @@ import { YouTubeIcon } from "@/components/icons/youtube-icon";
 import { extractYouTubeId, getYouTubeThumbnail } from "@/lib/youtube";
 import type { Report } from "@/types/reports";
 import type { ReportVideo } from "@/types/videos";
+import type { PlayerPackageWithUsage } from "@/types/packages";
 
 type VideoItem = {
   title: string;
@@ -27,6 +28,7 @@ type VideoItem = {
 type ReportFormProps = {
   report?: Partial<Report>;
   initialVideos?: ReportVideo[];
+  packages?: PlayerPackageWithUsage[];
   action: (formData: FormData) => void | Promise<void>;
   players: {
     id: string;
@@ -38,6 +40,7 @@ type ReportFormProps = {
 export default function ReportForm({
   report,
   initialVideos,
+  packages = [],
   action,
   players,
 }: ReportFormProps) {
@@ -64,6 +67,10 @@ export default function ReportForm({
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedPlayer, setSelectedPlayer] = useState(report?.player_id ?? "");
+  const [selectedPackage, setSelectedPackage] = useState(report?.package_id ?? "");
+  const playerPackages = packages.filter((p) => p.player_id === selectedPlayer);
+  const inPackage = Boolean(selectedPackage);
 
   const handleAddVideo = () => {
     setVideos((prev) => [
@@ -131,7 +138,11 @@ export default function ReportForm({
             <select
               name="player_id"
               required
-              defaultValue={report?.player_id ?? ""}
+              value={selectedPlayer}
+              onChange={(e) => {
+                setSelectedPlayer(e.target.value);
+                setSelectedPackage("");
+              }}
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
             >
               <option value="">-- اختر اللاعب --</option>
@@ -259,19 +270,40 @@ export default function ReportForm({
             />
           </div>
 
-          {/* السعر */}
+          {/* الباكدج */}
+          <div className="md:col-span-2">
+            <label className="mb-2 block text-sm font-bold text-slate-700">
+              نوع الحساب
+            </label>
+            <select
+              name="package_id"
+              value={selectedPackage}
+              onChange={(e) => setSelectedPackage(e.target.value)}
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+            >
+              <option value="">سيشن / خدمة منفردة (بتكلفة مستقلة)</option>
+              {playerPackages.map((p) => (
+                <option key={p.id} value={p.id}>
+                  ضمن باكدج: {p.name} ({p.sessions_used}/{p.sessions_count} سيشن)
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* التكلفة */}
           <div>
             <label className="mb-2 block text-sm font-bold text-slate-700">
-              سعر التقرير (جنيه)
+              التكلفة (جنيه)
             </label>
             <input
               name="price"
               type="number"
               min="0"
               step="0.01"
+              disabled={inPackage}
               defaultValue={report?.price ?? ""}
-              placeholder="مثال: 500"
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+              placeholder={inPackage ? "محسوبة ضمن الباكدج" : "مثال: 500"}
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10 disabled:opacity-50"
             />
           </div>
 
@@ -281,11 +313,12 @@ export default function ReportForm({
               id="is_paid"
               name="is_paid"
               type="checkbox"
+              disabled={inPackage}
               defaultChecked={report?.is_paid ?? false}
-              className="h-5 w-5 rounded-lg border-slate-300 text-emerald-600 focus:ring-emerald-500"
+              className="h-5 w-5 rounded-lg border-slate-300 text-emerald-600 focus:ring-emerald-500 disabled:opacity-50"
             />
             <label htmlFor="is_paid" className="cursor-pointer text-sm font-bold text-slate-800">
-              تم دفع قيمة التقرير
+              مدفوع
             </label>
           </div>
 

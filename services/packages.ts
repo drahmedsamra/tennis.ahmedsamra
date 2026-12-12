@@ -1,0 +1,58 @@
+import { createClient } from "@/lib/supabase/server";
+import type {
+  PlayerPackage,
+  PlayerPackageWithUsage,
+} from "@/types/packages";
+
+/** Packages (with auto-counted sessions used) — optionally for one player. */
+export async function getPackages(
+  playerId?: string,
+): Promise<PlayerPackageWithUsage[]> {
+  const supabase = await createClient();
+
+  let query = supabase
+    .from("player_packages")
+    .select("*, player_reports(id)")
+    .order("created_at", { ascending: false });
+
+  if (playerId) query = query.eq("player_id", playerId);
+
+  const { data, error } = await query;
+  if (error) throw error;
+
+  return (data ?? []).map((row) => {
+    const { player_reports, ...pkg } = row as PlayerPackage & {
+      player_reports: { id: string }[] | null;
+    };
+    return { ...pkg, sessions_used: player_reports?.length ?? 0 };
+  });
+}
+
+export async function createPackage(
+  pkg: Omit<PlayerPackage, "id" | "created_at" | "updated_at">,
+) {
+  const supabase = await createClient();
+  const { error } = await supabase.from("player_packages").insert(pkg);
+  if (error) throw error;
+}
+
+export async function updatePackage(
+  id: string,
+  pkg: Partial<Omit<PlayerPackage, "id" | "created_at" | "updated_at">>,
+) {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("player_packages")
+    .update({ ...pkg, updated_at: new Date().toISOString() })
+    .eq("id", id);
+  if (error) throw error;
+}
+
+export async function deletePackage(id: string) {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("player_packages")
+    .delete()
+    .eq("id", id);
+  if (error) throw error;
+}

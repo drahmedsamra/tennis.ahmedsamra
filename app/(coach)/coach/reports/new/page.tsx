@@ -1,11 +1,12 @@
 import ReportForm from "@/components/coach/ReportForm";
 import { saveReport } from "../actions";
 import { getPlayers } from "@/services/players";
+import { getPackages } from "@/services/packages";
 
 export const dynamic = "force-dynamic";
 
 export default async function NewReportPage() {
-  const players = await getPlayers();
+  const [players, packages] = await Promise.all([getPlayers(), getPackages()]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -20,6 +21,7 @@ export default async function NewReportPage() {
 
       <ReportForm
         players={players}
+        packages={packages}
         action={saveReport}
       />
     </div>
