@@ -122,7 +122,7 @@ const TOOLS = [
 async function executeTool(
   name: string,
   args: Record<string, unknown>,
-): Promise<{ result: unknown; summary?: string }> {
+): Promise<{ result: unknown; summary?: string; createdReportId?: string }> {
   const supabase = await createClient();
 
   if (name === "list_players") {
@@ -255,6 +255,7 @@ async function executeTool(
     return {
       result: { created_id: created.id, title: created.title },
       summary: `تم إنشاء تقرير: ${title}`,
+      createdReportId: created.id,
     };
   }
 
@@ -299,6 +300,10 @@ export async function POST(req: Request) {
     const message = formData.get("message")?.toString().trim() ?? "";
     const historyRaw = formData.get("history")?.toString();
     const audioFile = formData.get("audio") as File | null;
+    const targetPlayerId = formData.get("targetPlayerId")?.toString().trim() || "";
+    const targetPlayerName =
+      formData.get("targetPlayerName")?.toString().trim() || "";
+    const draftOnly = formData.get("draftOnly") === "true";
 
     const parts: Record<string, unknown>[] = [];
     if (audioFile && audioFile.size > 0) {
@@ -308,6 +313,11 @@ export async function POST(req: Request) {
           mimeType: audioFile.type || "audio/webm",
           data: buf.toString("base64"),
         },
+      });
+    }
+    if (targetPlayerId) {
+      parts.push({
+        text: `سياق إضافي: المدرب يطلب إنشاء تقرير سريع (Scouting / تقييم) للاعب "${targetPlayerName}" (player_id: "${targetPlayerId}"). أنشئ التقرير فوراً لهذا اللاعب باستخدام create_player_report واجعل is_published=${draftOnly ? "false" : "true"} (واجعل is_observation=true و sessions_count=0 و report_type="Scouting Report" ما لم يذكر المدرب ساعات تدريب أو نوعاً آخر).`,
       });
     }
     if (message) {
@@ -345,6 +355,7 @@ export async function POST(req: Request) {
     contents.push({ role: "user", parts });
 
     const actionsTaken: string[] = [];
+    let createdReportId: string | undefined;
 
     for (let step = 0; step < 5; step++) {
       const res = await fetch(
@@ -382,6 +393,7 @@ export async function POST(req: Request) {
         return NextResponse.json({
           reply: replyText || "تم.",
           actionsTaken,
+          createdReportId,
         });
       }
 
@@ -393,8 +405,12 @@ export async function POST(req: Request) {
           name: string;
           args?: Record<string, unknown>;
         };
-        const { result, summary } = await executeTool(fc.name, fc.args ?? {});
+        const { result, summary, createdReportId: newId } = await executeTool(
+          fc.name,
+          fc.args ?? {},
+        );
         if (summary) actionsTaken.push(summary);
+        if (newId) createdReportId = newId;
         responseParts.push({
           functionResponse: {
             name: fc.name,

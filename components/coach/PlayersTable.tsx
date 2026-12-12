@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Eye, Pencil, Search, Users } from "lucide-react";
+import { ExternalLink, Eye, Mic, Pencil, Search, Users } from "lucide-react";
 
 import DeletePlayerButton from "@/components/coach/DeletePlayerButton";
+import QuickScoutingModal from "@/components/coach/QuickScoutingModal";
 
 type PlayerRow = {
   id: string;
@@ -27,6 +28,11 @@ function calcAge(birthYear: number) {
 
 export default function PlayersTable({ players }: { players: PlayerRow[] }) {
   const [query, setQuery] = useState("");
+  const [scoutingPlayer, setScoutingPlayer] = useState<{
+    id: string;
+    name: string;
+    code: string;
+  } | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -125,6 +131,20 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                       <Eye className="h-3.5 w-3.5" />
                       الملف والباكدجات
                     </Link>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setScoutingPlayer({
+                          id: player.id,
+                          name: fullName,
+                          code: player.player_code,
+                        })
+                      }
+                      className="inline-flex items-center justify-center gap-1 rounded-xl bg-purple-50 px-3 py-2 text-xs font-bold text-purple-700 hover:bg-purple-100"
+                    >
+                      <Mic className="h-3.5 w-3.5" />
+                      Scouting
+                    </button>
                     <Link
                       href={`/coach/players/${player.id}/edit`}
                       className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
@@ -227,6 +247,21 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                             <Eye className="h-3.5 w-3.5" />
                             الملف
                           </Link>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setScoutingPlayer({
+                                id: player.id,
+                                name: fullName,
+                                code: player.player_code,
+                              })
+                            }
+                            title="تقرير Scouting صوتي سريع"
+                            className="inline-flex items-center gap-1 rounded-xl bg-purple-50 px-3 py-2 text-xs font-bold text-purple-700 transition hover:bg-purple-100"
+                          >
+                            <Mic className="h-3.5 w-3.5" />
+                            Scouting
+                          </button>
                           <Link
                             href={`/coach/players/${player.id}/edit`}
                             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
@@ -252,6 +287,13 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
             </table>
           </div>
         </>
+      )}
+
+      {scoutingPlayer && (
+        <QuickScoutingModal
+          player={scoutingPlayer}
+          onClose={() => setScoutingPlayer(null)}
+        />
       )}
     </div>
   );
