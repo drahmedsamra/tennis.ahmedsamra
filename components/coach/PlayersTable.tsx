@@ -122,9 +122,9 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                 <tr>
                   <th className="px-5 py-4 text-right">الكود</th>
                   <th className="px-5 py-4 text-right">اللاعب</th>
+                  <th className="px-5 py-4 text-center">التقارير</th>
                   <th className="px-5 py-4 text-right">المواليد / العمر</th>
                   <th className="px-5 py-4 text-right">النادي</th>
-                  <th className="px-5 py-4 text-center">التقارير</th>
                   <th className="px-5 py-4 text-right">سعر السيشن</th>
                   <th className="px-5 py-4 text-center">إجراءات</th>
                 </tr>
@@ -157,6 +157,11 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                           </p>
                         ) : null}
                       </td>
+                      <td className="px-5 py-4 text-center">
+                        <span className="inline-block rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">
+                          {player.reports_count ?? 0}
+                        </span>
+                      </td>
                       <td className="px-5 py-4 text-slate-600">
                         {player.birth_year || "—"}
                         {age ? (
@@ -167,11 +172,6 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                       </td>
                       <td className="px-5 py-4 text-slate-600">
                         {player.primary_club || "—"}
-                      </td>
-                      <td className="px-5 py-4 text-center">
-                        <span className="inline-block rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">
-                          {player.reports_count ?? 0}
-                        </span>
                       </td>
                       <td className="px-5 py-4 text-slate-700 font-semibold">
                         {player.session_price != null ? `${player.session_price} ج` : "—"}
