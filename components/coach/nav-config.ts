@@ -5,6 +5,7 @@ import {
   UserPlus,
   Users,
   Video,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -51,6 +52,12 @@ export const coachNavItems: CoachNavItem[] = [
     shortTitle: "الفيديوهات",
     href: "/coach/videos",
     icon: Video,
+  },
+  {
+    title: "طرق الدفع",
+    shortTitle: "الدفع",
+    href: "/coach/payment-methods",
+    icon: Wallet,
   },
 ];
 
