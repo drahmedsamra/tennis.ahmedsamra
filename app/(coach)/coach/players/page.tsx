@@ -10,23 +10,16 @@ export default async function PlayersPage() {
   const supabase = await createClient();
   const { data: rawPlayers } = await supabase
     .from("players")
-    .select("*, player_reports(sessions_count)")
+    .select("*, player_reports(id)")
     .order("preferred_name_ar");
 
   const players = (rawPlayers ?? []).map((row) => {
     const { player_reports, ...player } = row as typeof row & {
-      player_reports?: { sessions_count?: number | null }[] | null;
+      player_reports?: { id: string }[] | null;
     };
-    const reportsList = (player_reports ?? []) as {
-      sessions_count?: number | null;
-    }[];
-    const total = reportsList.reduce(
-      (sum, r) => sum + (Number(r.sessions_count) || 1),
-      0,
-    );
     return {
       ...player,
-      sessions_total: Math.round(total * 10) / 10,
+      reports_count: (player_reports ?? []).length,
     };
   });
 

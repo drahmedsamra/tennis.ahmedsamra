@@ -15,7 +15,7 @@ type PlayerRow = {
   primary_club?: string | null;
   parent_phone?: string | null;
   session_price?: number | null;
-  sessions_total?: number;
+  reports_count?: number;
 };
 
 function calcAge(birthYear: number) {
@@ -85,7 +85,7 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                         {age ? ` (${age} سنة)` : ""}
                         {player.primary_club ? ` · ${player.primary_club}` : ""}
                         {player.session_price != null ? ` · السيشن ${player.session_price} ج` : ""}
-                        {` · ${player.sessions_total ?? 0} سيشن`}
+                        {` · ${player.reports_count ?? 0} تقرير`}
                       </p>
                     </div>
                     <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700">
@@ -124,7 +124,7 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                   <th className="px-5 py-4 text-right">اللاعب</th>
                   <th className="px-5 py-4 text-right">المواليد / العمر</th>
                   <th className="px-5 py-4 text-right">النادي</th>
-                  <th className="px-5 py-4 text-center">السيشنز</th>
+                  <th className="px-5 py-4 text-center">التقارير</th>
                   <th className="px-5 py-4 text-right">سعر السيشن</th>
                   <th className="px-5 py-4 text-center">إجراءات</th>
                 </tr>
@@ -170,7 +170,7 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                       </td>
                       <td className="px-5 py-4 text-center">
                         <span className="inline-block rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">
-                          {player.sessions_total ?? 0}
+                          {player.reports_count ?? 0}
                         </span>
                       </td>
                       <td className="px-5 py-4 text-slate-700 font-semibold">
