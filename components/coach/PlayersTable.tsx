@@ -16,6 +16,7 @@ type PlayerRow = {
   parent_phone?: string | null;
   session_price?: number | null;
   reports_count?: number;
+  hours_total?: number;
 };
 
 function calcAge(birthYear: number) {
@@ -99,9 +100,12 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                         {player.session_price != null ? ` · السيشن ${player.session_price} ج` : ""}
                       </p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                       <span className="rounded-lg bg-sky-50 px-2 py-1 text-xs font-bold text-sky-700">
                         {player.reports_count ?? 0} تقارير
+                      </span>
+                      <span className="rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700">
+                        {player.hours_total ?? 0} ساعة
                       </span>
                       <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700">
                         {player.player_code}
@@ -138,7 +142,7 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                 <tr>
                   <th className="px-5 py-4 text-right">الكود</th>
                   <th className="px-5 py-4 text-right">اللاعب</th>
-                  <th className="px-5 py-4 text-center">التقارير</th>
+                  <th className="px-5 py-4 text-center">التقارير / الساعات</th>
                   <th className="px-5 py-4 text-right">المواليد / العمر</th>
                   <th className="px-5 py-4 text-right">النادي</th>
                   <th className="px-5 py-4 text-right">سعر السيشن</th>
@@ -178,9 +182,14 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                         ) : null}
                       </td>
                       <td className="px-5 py-4 text-center">
-                        <span className="inline-block rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">
-                          {player.reports_count ?? 0}
-                        </span>
+                        <div className="inline-flex items-center gap-1.5">
+                          <span className="inline-block rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">
+                            {player.reports_count ?? 0}
+                          </span>
+                          <span className="inline-block rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
+                            {player.hours_total ?? 0} ساعة
+                          </span>
+                        </div>
                       </td>
                       <td className="px-5 py-4 text-slate-600">
                         {player.birth_year || "—"}
