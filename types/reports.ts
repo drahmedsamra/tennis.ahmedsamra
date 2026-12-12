@@ -29,6 +29,8 @@ export interface Report {
 
   package_id: string | null;
 
+  sessions_count: number;
+
   created_at: string;
 
   updated_at: string;

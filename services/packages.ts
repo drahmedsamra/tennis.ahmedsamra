@@ -12,7 +12,7 @@ export async function getPackages(
 
   let query = supabase
     .from("player_packages")
-    .select("*, player_reports(id)")
+    .select("*, player_reports(id, sessions_count)")
     .order("created_at", { ascending: false });
 
   if (playerId) query = query.eq("player_id", playerId);
@@ -22,9 +22,13 @@ export async function getPackages(
 
   return (data ?? []).map((row) => {
     const { player_reports, ...pkg } = row as PlayerPackage & {
-      player_reports: { id: string }[] | null;
+      player_reports: { id: string; sessions_count?: number | null }[] | null;
     };
-    return { ...pkg, sessions_used: player_reports?.length ?? 0 };
+    const used = (player_reports ?? []).reduce(
+      (sum, r) => sum + (Number(r.sessions_count) || 1),
+      0,
+    );
+    return { ...pkg, sessions_used: Math.round(used * 10) / 10 };
   });
 }
 

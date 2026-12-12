@@ -250,6 +250,34 @@ export default function PlayerForm({
 
       </section>
 
+      {/* Pricing */}
+
+      <section className="rounded-2xl bg-white p-8 shadow">
+
+        <h2 className="mb-6 text-2xl font-bold">
+          💳 سعر السيشن الافتراضي
+        </h2>
+
+        <div className="max-w-sm">
+          <label className="mb-2 block text-sm font-medium text-slate-700">
+            سعر السيشن (جنيه)
+          </label>
+          <input
+            name="session_price"
+            type="number"
+            min="0"
+            step="0.01"
+            defaultValue={player?.session_price ?? ""}
+            placeholder="مثال: 500"
+            className="w-full rounded-xl border p-3"
+          />
+          <p className="mt-1.5 text-xs text-slate-500">
+            يُستخدم تلقائياً لحساب تكلفة السيشنز المنفردة (ويمكن تعديله داخل التقرير).
+          </p>
+        </div>
+
+      </section>
+
       {/* Notes */}
 
       <section className="rounded-2xl bg-white p-8 shadow">

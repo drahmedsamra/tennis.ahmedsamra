@@ -55,6 +55,10 @@ function buildPlayer(formData: FormData): NewPlayer {
     notes:
       formData.get("notes")?.toString().trim() || null,
 
+    session_price: formData.get("session_price")?.toString().trim()
+      ? Number(formData.get("session_price"))
+      : null,
+
     photo_url: null,
 
     active: true,

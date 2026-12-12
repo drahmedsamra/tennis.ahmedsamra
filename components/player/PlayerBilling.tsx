@@ -79,7 +79,7 @@ export default function PlayerBilling({
               <div>
                 <div className="mb-1 flex justify-between text-xs text-slate-600">
                   <span>السيشنز: <b>{pkg.sessions_used}</b> / {pkg.sessions_count}</span>
-                  <span>المتبقي: <b>{Math.max(0, pkg.sessions_count - pkg.sessions_used)}</b></span>
+                  <span>المتبقي: <b>{Math.max(0, Math.round((pkg.sessions_count - pkg.sessions_used) * 10) / 10)}</b></span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                   <div className="h-full rounded-full bg-sky-500" style={{ width: `${sessionsPct}%` }} />

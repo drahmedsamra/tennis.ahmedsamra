@@ -14,6 +14,7 @@ type Props = {
   price?: number | null;
   isPaid?: boolean;
   inPackage?: boolean;
+  sessionsCount?: number;
 };
 
 export default function ReportCard({
@@ -25,6 +26,7 @@ export default function ReportCard({
   price,
   isPaid,
   inPackage,
+  sessionsCount = 1,
 }: Props) {
   return (
     <Link
@@ -60,7 +62,7 @@ export default function ReportCard({
               {inPackage && (
                 <div className="mt-2">
                   <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-700">
-                    ضمن الباكدج
+                    ضمن الباكدج{sessionsCount > 1 ? ` · ${sessionsCount} سيشن` : ""}
                   </span>
                 </div>
               )}
@@ -74,6 +76,7 @@ export default function ReportCard({
                         : "bg-amber-50 text-amber-700"
                     }`}
                   >
+                    {sessionsCount > 1 ? `${sessionsCount} سيشن · ` : ""}
                     {price} ج · {isPaid ? "تم السداد" : "متبقي"}
                   </span>
                 </div>

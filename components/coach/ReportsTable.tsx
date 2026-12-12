@@ -14,6 +14,7 @@ type ReportRow = {
   price?: number | null;
   is_paid?: boolean;
   package_id?: string | null;
+  sessions_count?: number | null;
   players: {
     id?: string;
     player_code: string;
@@ -296,15 +297,22 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
 }
 
 function BillingBadge({ report }: { report: ReportRow }) {
+  const count = report.sessions_count ?? 1;
+  const countSuffix = count > 1 ? ` · ${count} سيشن` : "";
+
   if (report.package_id) {
     return (
       <span className="inline-block rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">
-        ضمن باكدج
+        ضمن باكدج{countSuffix}
       </span>
     );
   }
   if (report.price == null) {
-    return <span className="text-xs text-slate-300">—</span>;
+    return count > 1 ? (
+      <span className="text-xs font-semibold text-slate-500">{count} سيشن</span>
+    ) : (
+      <span className="text-xs text-slate-300">—</span>
+    );
   }
   return (
     <span
@@ -315,6 +323,7 @@ function BillingBadge({ report }: { report: ReportRow }) {
       }`}
     >
       {report.price} ج · {report.is_paid ? "مدفوع" : "غير مدفوع"}
+      {countSuffix}
     </span>
   );
 }

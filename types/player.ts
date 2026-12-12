@@ -28,7 +28,9 @@ export interface Player {
     photo_url: string | null;
   
     notes: string | null;
-  
+
+    session_price: number | null;
+
     active: boolean;
   
     created_at: string;

@@ -8,6 +8,7 @@ type Report = {
   price?: number | null;
   is_paid?: boolean;
   package_id?: string | null;
+  sessions_count?: number | null;
 };
 
 type Props = {
@@ -48,6 +49,7 @@ export default function PlayerReports({
               price={report.price}
               isPaid={report.is_paid}
               inPackage={Boolean(report.package_id)}
+              sessionsCount={report.sessions_count ?? 1}
             />
 
           ))}

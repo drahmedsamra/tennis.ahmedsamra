@@ -46,7 +46,7 @@ export default function PackagesManager({
                 </p>
                 <p className="text-sm text-slate-600">
                   السيشنز: <b>{pkg.sessions_used}</b> من {pkg.sessions_count} (المتبقي{" "}
-                  {Math.max(0, pkg.sessions_count - pkg.sessions_used)})
+                  {Math.max(0, Math.round((pkg.sessions_count - pkg.sessions_used) * 10) / 10)})
                   {pkg.sessions_used > pkg.sessions_count && (
                     <span className="mr-2 font-bold text-red-600">⚠ تجاوز عدد سيشنز الباكدج</span>
                   )}

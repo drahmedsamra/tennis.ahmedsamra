@@ -34,6 +34,7 @@ type ReportFormProps = {
     id: string;
     preferred_name_ar: string;
     player_code: string;
+    session_price?: number | null;
   }[];
 };
 
@@ -69,8 +70,31 @@ export default function ReportForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState(report?.player_id ?? "");
   const [selectedPackage, setSelectedPackage] = useState(report?.package_id ?? "");
+  const [sessionsCount, setSessionsCount] = useState<string>(
+    report?.sessions_count != null ? String(report.sessions_count) : "1",
+  );
+  const initialPlayerPrice = players.find((p) => p.id === (report?.player_id ?? ""))
+    ?.session_price;
+  const [priceValue, setPriceValue] = useState<string>(() => {
+    if (report?.price != null) return String(report.price);
+    if (!report?.package_id && initialPlayerPrice != null) {
+      const count = report?.sessions_count ?? 1;
+      return String(Math.round(initialPlayerPrice * count * 100) / 100);
+    }
+    return "";
+  });
+  const [manualPrice, setManualPrice] = useState(report?.price != null);
+
+  const selectedPlayerObj = players.find((p) => p.id === selectedPlayer);
   const playerPackages = packages.filter((p) => p.player_id === selectedPlayer);
   const inPackage = Boolean(selectedPackage);
+
+  const computeAutoPrice = (playerId: string, countStr: string) => {
+    const unit = players.find((p) => p.id === playerId)?.session_price;
+    const count = Number(countStr);
+    if (unit == null || !Number.isFinite(count) || count <= 0) return "";
+    return String(Math.round(unit * count * 100) / 100);
+  };
 
   const handleAddVideo = () => {
     setVideos((prev) => [
@@ -140,8 +164,11 @@ export default function ReportForm({
               required
               value={selectedPlayer}
               onChange={(e) => {
-                setSelectedPlayer(e.target.value);
+                const nextPlayer = e.target.value;
+                setSelectedPlayer(nextPlayer);
                 setSelectedPackage("");
+                setManualPrice(false);
+                setPriceValue(computeAutoPrice(nextPlayer, sessionsCount));
               }}
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
             >
@@ -271,14 +298,20 @@ export default function ReportForm({
           </div>
 
           {/* الباكدج */}
-          <div className="md:col-span-2">
+          <div>
             <label className="mb-2 block text-sm font-bold text-slate-700">
               نوع الحساب
             </label>
             <select
               name="package_id"
               value={selectedPackage}
-              onChange={(e) => setSelectedPackage(e.target.value)}
+              onChange={(e) => {
+                const nextPkg = e.target.value;
+                setSelectedPackage(nextPkg);
+                if (!nextPkg && !manualPrice) {
+                  setPriceValue(computeAutoPrice(selectedPlayer, sessionsCount));
+                }
+              }}
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
             >
               <option value="">سيشن / خدمة منفردة (بتكلفة مستقلة)</option>
@@ -290,10 +323,41 @@ export default function ReportForm({
             </select>
           </div>
 
+          {/* عدد السيشنز */}
+          <div>
+            <label className="mb-2 block text-sm font-bold text-slate-700">
+              عدد السيشنز (الساعات)
+            </label>
+            <input
+              name="sessions_count"
+              type="number"
+              min="0.5"
+              step="0.5"
+              value={sessionsCount}
+              onChange={(e) => {
+                const nextCount = e.target.value;
+                setSessionsCount(nextCount);
+                if (!inPackage && !manualPrice) {
+                  setPriceValue(computeAutoPrice(selectedPlayer, nextCount));
+                }
+              }}
+              placeholder="1"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+            />
+            <p className="mt-1 text-xs text-slate-400">
+              مثال: 1 لساعة، 1.5 لساعة ونصف، 2 لساعتين
+            </p>
+          </div>
+
           {/* التكلفة */}
           <div>
             <label className="mb-2 block text-sm font-bold text-slate-700">
               التكلفة (جنيه)
+              {!inPackage && selectedPlayerObj?.session_price != null ? (
+                <span className="mr-2 text-xs font-normal text-emerald-700">
+                  (سعر السيشن للاعب: {selectedPlayerObj.session_price} ج)
+                </span>
+              ) : null}
             </label>
             <input
               name="price"
@@ -301,7 +365,11 @@ export default function ReportForm({
               min="0"
               step="0.01"
               disabled={inPackage}
-              defaultValue={report?.price ?? ""}
+              value={inPackage ? "" : priceValue}
+              onChange={(e) => {
+                setManualPrice(true);
+                setPriceValue(e.target.value);
+              }}
               placeholder={inPackage ? "محسوبة ضمن الباكدج" : "مثال: 500"}
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10 disabled:opacity-50"
             />

@@ -125,6 +125,10 @@ export default async function PlayerPage({ params }: Props) {
             <InfoItem label="العين المسيطرة" value={player.dominant_eye} />
             <InfoItem label="النادي" value={player.primary_club} />
             <InfoItem label="المدرب الخاص" value={player.private_coach} />
+            <InfoItem
+              label="سعر السيشن الافتراضي"
+              value={player.session_price != null ? `${player.session_price} ج` : null}
+            />
           </dl>
         </section>
 
@@ -207,7 +211,7 @@ export default async function PlayerPage({ params }: Props) {
                     </span>
                     {report.package_id ? (
                       <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold text-sky-700">
-                        ضمن باكدج
+                        ضمن باكدج{report.sessions_count > 1 ? ` · ${report.sessions_count} سيشن` : ""}
                       </span>
                     ) : report.price != null ? (
                       <span
@@ -217,6 +221,7 @@ export default async function PlayerPage({ params }: Props) {
                             : "bg-red-50 text-red-700"
                         }`}
                       >
+                        {report.sessions_count > 1 ? `${report.sessions_count} سيشن · ` : ""}
                         {report.price} ج · {report.is_paid ? "مدفوع" : "غير مدفوع"}
                       </span>
                     ) : null}

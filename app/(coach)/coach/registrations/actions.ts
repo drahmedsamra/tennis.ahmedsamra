@@ -137,6 +137,7 @@ export async function convertRequestToPlayerAction(
       parent_phone: request.mobile_number || null,
       photo_url: null,
       notes: notesSummary || null,
+      session_price: null,
       active: true,
     };
 
