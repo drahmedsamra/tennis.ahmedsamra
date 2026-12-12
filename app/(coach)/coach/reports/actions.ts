@@ -45,9 +45,10 @@ function buildReport(formData: FormData): NewReport {
     report_date: formData.get("report_date")?.toString() ?? "",
     is_published: formData.get("is_published") === "on",
     package_id: formData.get("package_id")?.toString() || null,
-    sessions_count: formData.get("sessions_count")?.toString().trim()
-      ? Math.max(0.5, Number(formData.get("sessions_count")))
-      : 1,
+    sessions_count: (() => {
+      const raw = formData.get("sessions_count")?.toString().trim();
+      return raw !== undefined && raw !== "" ? Math.max(0, Number(raw)) : 0;
+    })(),
     // Cost / paid status only apply to single sessions (not inside a package)
     price:
       !formData.get("package_id") && formData.get("price")?.toString().trim()

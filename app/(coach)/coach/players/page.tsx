@@ -22,7 +22,7 @@ export default async function PlayersPage() {
       sessions_count?: number | null;
     }[];
     const hours = reportsList.reduce(
-      (sum, r) => sum + (Number(r.sessions_count) || 1),
+      (sum, r) => sum + (r.sessions_count != null ? Number(r.sessions_count) : 0),
       0,
     );
     return {

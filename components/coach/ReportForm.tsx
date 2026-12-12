@@ -71,15 +71,17 @@ export default function ReportForm({
   const [selectedPlayer, setSelectedPlayer] = useState(report?.player_id ?? "");
   const [selectedPackage, setSelectedPackage] = useState(report?.package_id ?? "");
   const [sessionsCount, setSessionsCount] = useState<string>(
-    report?.sessions_count != null ? String(report.sessions_count) : "1",
+    report?.sessions_count != null ? String(report.sessions_count) : "0",
   );
   const initialPlayerPrice = players.find((p) => p.id === (report?.player_id ?? ""))
     ?.session_price;
   const [priceValue, setPriceValue] = useState<string>(() => {
     if (report?.price != null) return String(report.price);
     if (!report?.package_id && initialPlayerPrice != null) {
-      const count = report?.sessions_count ?? 1;
-      return String(Math.round(initialPlayerPrice * count * 100) / 100);
+      const count = report?.sessions_count ?? 0;
+      return count > 0
+        ? String(Math.round(initialPlayerPrice * count * 100) / 100)
+        : "";
     }
     return "";
   });
@@ -331,7 +333,7 @@ export default function ReportForm({
             <input
               name="sessions_count"
               type="number"
-              min="0.5"
+              min="0"
               step="0.5"
               value={sessionsCount}
               onChange={(e) => {
@@ -341,11 +343,11 @@ export default function ReportForm({
                   setPriceValue(computeAutoPrice(selectedPlayer, nextCount));
                 }
               }}
-              placeholder="1"
+              placeholder="0"
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
             />
             <p className="mt-1 text-xs text-slate-400">
-              مثال: 1 لساعة، 1.5 لساعة ونصف، 2 لساعتين
+              اتركه 0 لو التقرير بدون ساعات (مثل تقرير مباراة أو تقييم)، أو اكتب 1 / 1.5 / 2
             </p>
           </div>
 

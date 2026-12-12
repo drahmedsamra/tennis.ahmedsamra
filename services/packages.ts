@@ -25,7 +25,7 @@ export async function getPackages(
       player_reports: { id: string; sessions_count?: number | null }[] | null;
     };
     const used = (player_reports ?? []).reduce(
-      (sum, r) => sum + (Number(r.sessions_count) || 1),
+      (sum, r) => sum + (r.sessions_count != null ? Number(r.sessions_count) : 0),
       0,
     );
     return { ...pkg, sessions_used: Math.round(used * 10) / 10 };
