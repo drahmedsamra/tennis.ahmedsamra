@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { billingSummary, packageRemaining } from "@/lib/billing";
 import { createClient } from "@/lib/supabase/server";
 import { getPackages, updatePackage } from "@/services/packages";
+import { createPlayer } from "@/services/players";
 import { createReport, updateReport } from "@/services/reports";
 import type { Player } from "@/types/player";
 
@@ -10,18 +11,50 @@ const GEMINI_MODEL = "gemini-3.5-flash";
 
 const SYSTEM_PROMPT = `أنت المساعد الذكي الشخصي للكابتن أحمد سمرة في لوحة تحكم أكاديمية التنس.
 مهمتك مساعدة المدرب بسرعة وذكاء وباللهجة المصرية المهذبة والواضحة:
-- تقدر تبحث عن اللاعبين، تعرف رصيدهم وباكدجاتهم وتقاريرهم، تنشئ تقارير أو سيشنز أو تقارير مشاهدة، وتحدّث حالة الدفع.
+- تقدر تنشئ لاعبين جدد (create_player)، تبحث عن اللاعبين، تعرف رصيدهم وباكدجاتهم وتقاريرهم، تنشئ تقارير أو سيشنز أو تقارير مشاهدة، وتحدّث حالة الدفع.
 - قواعد مهمة:
-  1. لو المدرب طلب إنشاء تقرير "مشاهدة" (أو ذكر كلمة مشاهدة)، اجعل is_observation=true و sessions_count=0 وبدون تكلفة أو باكدج.
-  2. لو ذكر مدة السيشن (مثلاً ساعتين = 2، ساعة ونص = 1.5)، مررها في sessions_count.
-  3. لو حدد باكدج أو قال "من الباكدج"، اربطه بباكدج اللاعب الفعال. ولو سيشن منفردة ومقالش السعر، استخدم سعر السيشن الافتراضي للاعب × عدد الساعات.
-  4. قبل تعديل دفع أو إنشاء تقرير، استخدم الأدوات (tools) للبحث عن اللاعب بالاسم أو الكود عشان تجيب player_id الصح.
-  5. لو الصوت أو الكلام فيه مصطلحات تنس إنجليزي (Forehand, Backhand, Serve, Topspin, Split step...) اكتبها مظبوطة ونسق التقرير بـ Markdown احترافي مع عنوان وملخص.
-  6. اشرح للمدرب باختصار إيه اللي اتنفذ فعلاً بعد استخدام الأدوات.`;
+  1. لو المدرب طلب إنشاء لاعب جديد مع تقرير، أنشئ اللاعب أولاً بـ create_player (ولو مذكرش كود للاعب سيبه يتولد تلقائياً بحروف صغيرة، ولو مذكرش اليد أو العين المسيطرة سيبهم فاضيين)، وبعدين استخدم player_id الراجع لعمل التقرير فوراً.
+  2. لو المدرب طلب إنشاء تقرير "مشاهدة" (أو ذكر كلمة مشاهدة)، اجعل is_observation=true و sessions_count=0 وبدون تكلفة أو باكدج.
+  3. لو ذكر مدة السيشن (مثلاً ساعتين = 2، ساعة ونص = 1.5)، مررها في sessions_count.
+  4. لو حدد باكدج أو قال "من الباكدج"، اربطه بباكدج اللاعب الفعال. ولو سيشن منفردة ومقالش السعر، استخدم سعر السيشن الافتراضي للاعب × عدد الساعات.
+  5. قبل تعديل دفع أو إنشاء تقرير للاعب موجود، استخدم الأدوات (tools) للبحث عن اللاعب بالاسم أو الكود عشان تجيب player_id الصح.
+  6. لو الصوت أو الكلام فيه مصطلحات تنس إنجليزي (Forehand, Backhand, Serve, Topspin, Split step...) اكتبها مظبوطة ونسق التقرير بـ Markdown احترافي مع عنوان وملخص.
+  7. اشرح للمدرب باختصار إيه اللي اتنفذ فعلاً بعد استخدام الأدوات.`;
 
 const TOOLS = [
   {
     functionDeclarations: [
+      {
+        name: "create_player",
+        description:
+          "Create a new player in the academy. Returns the created player id and lowercase player_code.",
+        parameters: {
+          type: "OBJECT",
+          properties: {
+            full_name_ar: { type: "STRING", description: "Full Arabic name" },
+            preferred_name_ar: {
+              type: "STRING",
+              description: "Short/preferred Arabic name (defaults to first name)",
+            },
+            full_name_en: { type: "STRING" },
+            preferred_name_en: { type: "STRING" },
+            player_code: {
+              type: "STRING",
+              description: "Optional lowercase code; auto-generated if omitted",
+            },
+            birth_year: { type: "NUMBER", description: "4-digit birth year if known" },
+            gender: { type: "STRING", description: "Male or Female" },
+            dominant_hand: { type: "STRING", description: "Right, Left, or empty if unknown" },
+            dominant_eye: { type: "STRING", description: "Right, Left, or empty if unknown" },
+            primary_club: { type: "STRING" },
+            parent_name: { type: "STRING" },
+            parent_phone: { type: "STRING" },
+            session_price: { type: "NUMBER" },
+            notes: { type: "STRING" },
+          },
+          required: ["full_name_ar"],
+        },
+      },
       {
         name: "list_players",
         description: "Search or list players in the academy by name or code.",
@@ -124,6 +157,61 @@ async function executeTool(
   args: Record<string, unknown>,
 ): Promise<{ result: unknown; summary?: string; createdReportId?: string }> {
   const supabase = await createClient();
+
+  if (name === "create_player") {
+    const fullNameAr = String(args.full_name_ar ?? "").trim();
+    const firstName = fullNameAr.split(/\s+/)[0] || fullNameAr || "لاعب";
+    const preferredAr = String(args.preferred_name_ar ?? firstName).trim();
+    const fullNameEn = String(args.full_name_en ?? fullNameAr).trim();
+    const preferredEn = String(args.preferred_name_en ?? preferredAr).trim();
+
+    const { data: existing } = await supabase
+      .from("players")
+      .select("player_code");
+    const taken = new Set(
+      (existing ?? []).map((p) => p.player_code?.toLowerCase()),
+    );
+
+    let code = String(args.player_code ?? "").trim().toLowerCase();
+    if (!code) {
+      let attempts = 0;
+      do {
+        code = `as-${Math.floor(1000 + Math.random() * 9000)}`;
+        attempts++;
+      } while (taken.has(code) && attempts < 50);
+    } else if (taken.has(code)) {
+      let n = 1;
+      while (taken.has(`${code}-${n}`)) n++;
+      code = `${code}-${n}`;
+    }
+
+    const created = await createPlayer({
+      player_code: code,
+      egypt_tennis_id: null,
+      preferred_name_ar: preferredAr,
+      preferred_name_en: preferredEn,
+      full_name_ar: fullNameAr,
+      full_name_en: fullNameEn,
+      birth_year: args.birth_year != null ? Number(args.birth_year) : 0,
+      gender: String(args.gender ?? "Male"),
+      dominant_hand: String(args.dominant_hand ?? ""),
+      dominant_eye: String(args.dominant_eye ?? ""),
+      primary_club: args.primary_club ? String(args.primary_club).trim() : null,
+      private_coach: null,
+      parent_name: args.parent_name ? String(args.parent_name).trim() : null,
+      parent_phone: args.parent_phone ? String(args.parent_phone).trim() : null,
+      photo_url: null,
+      notes: args.notes ? String(args.notes).trim() : null,
+      session_price:
+        args.session_price != null ? Number(args.session_price) : null,
+      active: true,
+    });
+
+    return {
+      result: { player_id: created.id, player_code: created.player_code, full_name_ar: created.full_name_ar },
+      summary: `تم إنشاء اللاعب: ${fullNameAr} (${created.player_code})`,
+    };
+  }
 
   if (name === "list_players") {
     const q = String(args.query ?? "").trim().toLowerCase();
