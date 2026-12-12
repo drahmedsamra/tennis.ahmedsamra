@@ -1,4 +1,9 @@
-import { addPackage, removePackage, savePackagePayment } from "@/app/(coach)/coach/packages/actions";
+import {
+  addPackage,
+  markPackageFullyPaid,
+  removePackage,
+  savePackagePayment,
+} from "@/app/(coach)/coach/packages/actions";
 import {
   formatMoney,
   packagePaymentStatus,
@@ -64,6 +69,20 @@ export default function PackagesManager({
                       حفظ
                     </button>
                   </form>
+                  {pkg.paid_amount < pkg.price && (
+                    <form
+                      action={markPackageFullyPaid.bind(
+                        null,
+                        pkg.id,
+                        playerId,
+                        pkg.price,
+                      )}
+                    >
+                      <button className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700 hover:bg-emerald-100">
+                        ✓ تم الدفع بالكامل
+                      </button>
+                    </form>
+                  )}
                   <form action={removePackage.bind(null, pkg.id, playerId)}>
                     <button className="rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-100">
                       حذف الباكدج

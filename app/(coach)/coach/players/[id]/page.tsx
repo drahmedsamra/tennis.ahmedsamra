@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import PackagesManager from "@/components/coach/PackagesManager";
+import ToggleReportPaidButton from "@/components/coach/ToggleReportPaidButton";
 import { createClient } from "@/lib/supabase/server";
 import { getPackages } from "@/services/packages";
 import { getPlayerById } from "@/services/players";
@@ -214,16 +215,13 @@ export default async function PlayerPage({ params }: Props) {
                         ضمن باكدج{report.sessions_count > 1 ? ` · ${report.sessions_count} سيشن` : ""}
                       </span>
                     ) : report.price != null ? (
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                          report.is_paid
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-red-50 text-red-700"
-                        }`}
-                      >
-                        {report.sessions_count > 1 ? `${report.sessions_count} سيشن · ` : ""}
-                        {report.price} ج · {report.is_paid ? "مدفوع" : "غير مدفوع"}
-                      </span>
+                      <ToggleReportPaidButton
+                        reportId={report.id}
+                        playerId={player.id}
+                        price={report.price}
+                        isPaid={Boolean(report.is_paid)}
+                        sessionsCount={report.sessions_count ?? 1}
+                      />
                     ) : null}
                   </div>
                   <p className="mt-1 flex items-center gap-3 text-xs text-slate-500">

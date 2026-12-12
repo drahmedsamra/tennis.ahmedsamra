@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, Eye, FileText, Pencil, Search } from "lucide-react";
 
+import ToggleReportPaidButton from "@/components/coach/ToggleReportPaidButton";
+
 type ReportRow = {
   id: string;
   title: string;
@@ -315,15 +317,12 @@ function BillingBadge({ report }: { report: ReportRow }) {
     );
   }
   return (
-    <span
-      className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${
-        report.is_paid
-          ? "bg-emerald-50 text-emerald-700"
-          : "bg-red-50 text-red-700"
-      }`}
-    >
-      {report.price} ج · {report.is_paid ? "مدفوع" : "غير مدفوع"}
-      {countSuffix}
-    </span>
+    <ToggleReportPaidButton
+      reportId={report.id}
+      playerId={report.players?.id}
+      price={report.price}
+      isPaid={Boolean(report.is_paid)}
+      sessionsCount={count}
+    />
   );
 }

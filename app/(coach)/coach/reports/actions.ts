@@ -96,3 +96,20 @@ export async function updateReport(id: string, formData: FormData) {
 
   redirect(`/coach/reports/${id}`);
 }
+
+export async function toggleReportPaid(
+  reportId: string,
+  nextPaid: boolean,
+  playerId?: string,
+) {
+  await updateReportService(reportId, { is_paid: nextPaid });
+
+  revalidatePath("/coach/reports");
+  revalidatePath(`/coach/reports/${reportId}`);
+  revalidatePath("/coach");
+  if (playerId) {
+    revalidatePath(`/coach/players/${playerId}`);
+  }
+  revalidatePath("/");
+  revalidatePath("/anas");
+}

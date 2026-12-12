@@ -37,6 +37,17 @@ export async function savePackagePayment(
   revalidatePath(`/coach/players/${playerId}`);
 }
 
+export async function markPackageFullyPaid(
+  packageId: string,
+  playerId: string,
+  fullPrice: number,
+) {
+  await updatePackage(packageId, {
+    paid_amount: Math.max(0, fullPrice),
+  });
+  revalidatePath(`/coach/players/${playerId}`);
+}
+
 export async function removePackage(packageId: string, playerId: string) {
   await deletePackage(packageId);
   revalidatePath(`/coach/players/${playerId}`);
