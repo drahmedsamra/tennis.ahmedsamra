@@ -6,7 +6,7 @@ import { getPackages, updatePackage } from "@/services/packages";
 import { createReport, updateReport } from "@/services/reports";
 import type { Player } from "@/types/player";
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash";
 
 const SYSTEM_PROMPT = `أنت المساعد الذكي الشخصي للكابتن أحمد سمرة في لوحة تحكم أكاديمية التنس.
 مهمتك مساعدة المدرب بسرعة وذكاء وباللهجة المصرية المهذبة والواضحة:
