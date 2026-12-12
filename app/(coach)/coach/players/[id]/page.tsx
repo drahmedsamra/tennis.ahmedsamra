@@ -14,6 +14,7 @@ import {
 import PackagesManager from "@/components/coach/PackagesManager";
 import ToggleReportPaidButton from "@/components/coach/ToggleReportPaidButton";
 import DeleteReportButton from "@/components/coach/DeleteReportButton";
+import DeletePlayerButton from "@/components/coach/DeletePlayerButton";
 import { createClient } from "@/lib/supabase/server";
 import { getPackages } from "@/services/packages";
 import { getPlayerById } from "@/services/players";
@@ -110,6 +111,13 @@ export default async function PlayerPage({ params }: Props) {
             <ExternalLink className="h-4 w-4" />
             بوابة اللاعب
           </Link>
+          <DeletePlayerButton
+            playerId={player.id}
+            playerName={displayName}
+            redirectTo="/coach/players"
+            label="حذف"
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-red-50 px-4 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-100 disabled:opacity-50"
+          />
         </div>
       </header>
 

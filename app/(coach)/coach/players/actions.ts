@@ -1,9 +1,11 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import {
   createPlayer,
+  deletePlayer as deletePlayerService,
   updatePlayer as updatePlayerService,
 } from "@/services/players";
 
@@ -82,4 +84,18 @@ export async function updatePlayer(
   await updatePlayerService(id, player);
 
   redirect("/coach/players");
+}
+
+export async function removePlayer(playerId: string, redirectTo?: string) {
+  await deletePlayerService(playerId);
+
+  revalidatePath("/coach/players");
+  revalidatePath("/coach/reports");
+  revalidatePath("/coach");
+  revalidatePath("/");
+  revalidatePath("/anas");
+
+  if (redirectTo) {
+    redirect(redirectTo);
+  }
 }

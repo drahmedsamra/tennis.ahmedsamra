@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ExternalLink, Eye, Pencil, Search, Users } from "lucide-react";
 
+import DeletePlayerButton from "@/components/coach/DeletePlayerButton";
+
 type PlayerRow = {
   id: string;
   player_code: string;
@@ -104,6 +106,7 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                       <Pencil className="h-3.5 w-3.5" />
                       تعديل
                     </Link>
+                    <DeletePlayerButton playerId={player.id} playerName={name} />
                   </div>
                 </article>
               );
@@ -189,6 +192,7 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </Link>
+                          <DeletePlayerButton playerId={player.id} playerName={name} />
                         </div>
                       </td>
                     </tr>
