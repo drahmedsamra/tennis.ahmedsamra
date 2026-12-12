@@ -5,8 +5,15 @@ import { getPackages } from "@/services/packages";
 
 export const dynamic = "force-dynamic";
 
-export default async function NewReportPage() {
-  const [players, packages] = await Promise.all([getPlayers(), getPackages()]);
+export default async function NewReportPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ playerId?: string }>;
+}) {
+  const [{ playerId }, [players, packages]] = await Promise.all([
+    searchParams,
+    Promise.all([getPlayers(), getPackages()]),
+  ]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -20,6 +27,7 @@ export default async function NewReportPage() {
       </div>
 
       <ReportForm
+        report={playerId ? { player_id: playerId } : undefined}
         players={players}
         packages={packages}
         action={saveReport}

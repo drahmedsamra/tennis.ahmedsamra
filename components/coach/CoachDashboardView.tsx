@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   AlertCircle,
   CalendarDays,
+  ChevronLeft,
   FilePlus,
   FileText,
   Plus,
@@ -22,7 +23,7 @@ function formatDate(value: string | null) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("ar-EG", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -44,144 +45,160 @@ export default function CoachDashboardView({
 
   const statCards = [
     {
-      label: "Requests",
+      label: "طلبات التسجيل",
       value: stats.registrations,
       hint:
         stats.pendingRegistrations > 0
-          ? `${stats.pendingRegistrations} pending review`
-          : "All reviewed",
+          ? `${stats.pendingRegistrations} في انتظار المراجعة`
+          : "تمت مراجعة الكل",
       href: "/coach/registrations",
+      icon: UserPlus,
       highlight: stats.pendingRegistrations > 0,
     },
     {
-      label: "Players",
+      label: "اللاعبون",
       value: stats.players,
       hint:
         stats.players > 0
-          ? `${stats.activePlayers} active`
-          : "No players yet",
+          ? `${stats.activePlayers} لاعب نشط`
+          : "لا يوجد لاعبون بعد",
       href: "/coach/players",
+      icon: Users,
       highlight: false,
     },
     {
-      label: "Reports",
+      label: "التقارير والسيشنز",
       value: stats.reports,
       hint:
         stats.reports > 0
-          ? `${stats.publishedReports} published`
-          : "No reports yet",
+          ? `${stats.publishedReports} منشور للاعبين`
+          : "لا توجد تقارير بعد",
       href: "/coach/reports",
+      icon: FileText,
       highlight: false,
     },
     {
-      label: "Videos",
+      label: "فيديوهات التحليل",
       value: stats.videos,
-      hint: stats.videos > 0 ? "Linked to reports" : "None uploaded",
+      hint: stats.videos > 0 ? "مرتبطة بالتقارير" : "لا توجد فيديوهات",
       href: "/coach/videos",
+      icon: Video,
       highlight: false,
     },
   ];
 
   const quickActions = [
     {
-      href: "/coach/registrations",
-      label: "New Requests",
-      icon: UserPlus,
-      primary: stats.pendingRegistrations > 0,
-    },
-    {
-      href: "/coach/players",
-      label: "View Players",
-      icon: Users,
+      href: "/coach/reports/new",
+      label: "إضافة تقرير / سيشن",
+      icon: FilePlus,
+      primary: true,
     },
     {
       href: "/coach/players/new",
-      label: "Add Player",
+      label: "إضافة لاعب جديد",
       icon: Plus,
-      primary: stats.pendingRegistrations === 0,
+    },
+    {
+      href: "/coach/players",
+      label: "إدارة اللاعبين والباكدجات",
+      icon: Users,
     },
     {
       href: "/coach/reports",
-      label: "View Reports",
+      label: "كل التقارير",
       icon: FileText,
     },
     {
-      href: "/coach/reports/new",
-      label: "Create Report",
-      icon: FilePlus,
+      href: "/coach/registrations",
+      label: "طلبات التسجيل",
+      icon: UserPlus,
     },
     {
       href: "/coach/videos",
-      label: "Videos",
+      label: "مكتبة الفيديوهات",
       icon: Video,
     },
   ];
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <header className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-4 shadow-sm sm:px-6">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-lg font-bold text-emerald-800">
-          AS
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white px-5 py-5 shadow-sm sm:px-7">
+        <div className="flex items-center gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-base font-black text-white shadow-sm">
+            AS
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs font-bold text-emerald-700">
+              لوحة تحكم الأكاديمية
+            </p>
+            <h1 className="truncate text-xl font-black text-slate-900 sm:text-2xl">
+              أهلاً بك، كابتن أحمد سمرة
+            </h1>
+            <p className="text-sm text-slate-500">
+              إدارة اللاعبين، الباكدجات، التقارير الفنية، والفيديوهات من مكان واحد.
+            </p>
+          </div>
         </div>
-        <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">
-            Coach Control Center
-          </p>
-          <h1 className="truncate text-lg font-bold text-slate-900 sm:text-xl">
-            Welcome back, Ahmed Samra
-          </h1>
-          <p className="text-sm text-slate-500">
-            Review players, reports, and videos from one place.
-          </p>
-        </div>
+
+        <Link
+          href="/coach/reports/new"
+          className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
+        >
+          <FilePlus className="h-4 w-4" />
+          تقرير / سيشن جديد
+        </Link>
       </header>
 
       {error ? (
         <div className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          <p>
-            Some dashboard data could not be loaded. Existing records may still
-            appear below.
-          </p>
+          <p>تعذر تحميل بعض بيانات لوحة التحكم، قد تظهر البيانات المحفوظة فقط.</p>
         </div>
       ) : null}
 
-      <section className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
-        {statCards.map((card) => (
-          <Link
-            key={card.label}
-            href={card.href}
-            className={`rounded-2xl border bg-white px-3 py-3 shadow-sm transition hover:shadow-md sm:px-4 sm:py-4 ${
-              card.highlight
-                ? "border-amber-400 bg-amber-50/40 hover:border-amber-500"
-                : "border-slate-200/80 hover:border-emerald-200"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <p className="text-[11px] font-medium text-slate-500 sm:text-sm">
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {statCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Link
+              key={card.label}
+              href={card.href}
+              className={`group rounded-2xl border bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${
+                card.highlight
+                  ? "border-amber-300 bg-amber-50/40 hover:border-amber-400"
+                  : "border-slate-200/80 hover:border-emerald-200"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600 transition group-hover:bg-emerald-50 group-hover:text-emerald-700">
+                  <Icon className="h-4 w-4" />
+                </span>
+                {card.highlight ? (
+                  <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                    جديد
+                  </span>
+                ) : null}
+              </div>
+              <p className="mt-3 text-xs font-semibold text-slate-500 sm:text-sm">
                 {card.label}
               </p>
-              {card.highlight ? (
-                <span className="rounded-full bg-amber-500 px-1.5 py-0.5 text-[9px] font-bold text-white">
-                  NEW
-                </span>
-              ) : null}
-            </div>
-            <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              {card.value}
-            </p>
-            <p className="mt-1 hidden text-xs text-slate-400 sm:block">
-              {card.hint}
-            </p>
-          </Link>
-        ))}
+              <p className="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+                {card.value}
+              </p>
+              <p className="mt-1 hidden text-xs text-slate-400 sm:block">
+                {card.hint}
+              </p>
+            </Link>
+          );
+        })}
       </section>
 
       <section>
-        <h2 className="mb-3 text-sm font-semibold text-slate-700">
-          Quick actions
+        <h2 className="mb-3 text-sm font-bold text-slate-700">
+          إجراءات سريعة
         </h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           {quickActions.map((action) => {
             const Icon = action.icon;
             return (
@@ -190,33 +207,33 @@ export default function CoachDashboardView({
                 href={action.href}
                 className={
                   action.primary
-                    ? "flex items-center gap-2 rounded-xl bg-emerald-600 px-3 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
-                    : "flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-emerald-200 hover:text-emerald-800"
+                    ? "flex items-center gap-2 rounded-2xl bg-emerald-600 px-3.5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
+                    : "flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50/40 hover:text-emerald-800"
                 }
               >
                 <Icon className="h-4 w-4 shrink-0" />
-                {action.label}
+                <span className="truncate">{action.label}</span>
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Prominent Recent Registration Requests Banner if any exist */}
       {recentRegistrations && recentRegistrations.length > 0 ? (
-        <section className="rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50/80 via-white to-amber-50/30 p-4 shadow-sm sm:p-5">
+        <section className="rounded-2xl border border-amber-300 bg-gradient-to-l from-amber-50/80 via-white to-amber-50/30 p-4 shadow-sm sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-amber-500 animate-ping" />
+              <span className="size-2.5 animate-ping rounded-full bg-amber-500" />
               <h2 className="text-sm font-bold text-slate-900">
-                Latest Registration Inquiries
+                أحدث طلبات التسجيل الجديدة
               </h2>
             </div>
             <Link
               href="/coach/registrations"
-              className="text-xs font-bold text-emerald-700 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"
             >
-              View all ({stats.registrations}) &rarr;
+              عرض الكل ({stats.registrations})
+              <ChevronLeft className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -231,14 +248,14 @@ export default function CoachDashboardView({
                     {reg.player_name}
                   </p>
                   <p className="text-xs text-slate-500">
-                    {reg.age} yrs · {reg.mobile_number}
+                    {reg.age} سنة · {reg.mobile_number}
                   </p>
                 </div>
                 <Link
                   href="/coach/registrations"
-                  className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                  className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
                 >
-                  Review
+                  مراجعة
                 </Link>
               </div>
             ))}
@@ -246,26 +263,27 @@ export default function CoachDashboardView({
         </section>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-slate-800">
-              Recent players
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <h2 className="text-base font-bold text-slate-900">
+              أحدث اللاعبين
             </h2>
             <Link
               href="/coach/players"
-              className="text-sm font-medium text-emerald-700 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"
             >
-              View all
+              عرض الكل
+              <ChevronLeft className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {recentPlayers.length === 0 ? (
             <EmptyState
-              title="No players yet"
-              description="Add a player to start building reports."
+              title="لا يوجد لاعبون بعد"
+              description="أضف أول لاعب للبدء في إنشاء التقارير والباكدجات."
               href="/coach/players/new"
-              action="Add Player"
+              action="إضافة لاعب"
             />
           ) : (
             <ul className="divide-y divide-slate-100">
@@ -277,23 +295,27 @@ export default function CoachDashboardView({
                     key={player.id}
                     className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                   >
-                    <div className="min-w-0">
-                      <p className="truncate font-medium text-slate-900">
-                        {player.name}
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 font-mono text-xs font-bold text-emerald-800">
                         {player.player_code}
-                        {age ? ` · ${age} yrs` : ""}
-                        {player.last_report_date
-                          ? ` · Last report ${formatDate(player.last_report_date)}`
-                          : " · No reports"}
-                      </p>
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate font-bold text-slate-900">
+                          {player.name}
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {age ? `${age} سنة` : "—"}
+                          {player.last_report_date
+                            ? ` · آخر تقرير ${formatDate(player.last_report_date)}`
+                            : " · لا توجد تقارير"}
+                        </p>
+                      </div>
                     </div>
                     <Link
                       href={`/coach/players/${player.id}`}
-                      className="shrink-0 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800"
+                      className="shrink-0 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-emerald-600 hover:text-white"
                     >
-                      View
+                      الملف
                     </Link>
                   </li>
                 );
@@ -302,25 +324,26 @@ export default function CoachDashboardView({
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-slate-800">
-              Recent reports
+        <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <h2 className="text-base font-bold text-slate-900">
+              أحدث التقارير والسيشنز
             </h2>
             <Link
               href="/coach/reports"
-              className="text-sm font-medium text-emerald-700 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"
             >
-              View all
+              عرض الكل
+              <ChevronLeft className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {recentReports.length === 0 ? (
             <EmptyState
-              title="No reports yet"
-              description="Create a technical report for a player."
+              title="لا توجد تقارير بعد"
+              description="أنشئ أول تقرير فني أو سيشن لأحد اللاعبين."
               href="/coach/reports/new"
-              action="Create Report"
+              action="إنشاء تقرير"
             />
           ) : (
             <ul className="divide-y divide-slate-100">
@@ -330,36 +353,38 @@ export default function CoachDashboardView({
                   className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-slate-900">
+                    <p className="truncate font-bold text-slate-900">
                       {report.title}
                     </p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
-                      <span>
-                        {report.player_name || report.player_code || "Player"}
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                      <span className="font-semibold text-slate-700">
+                        {report.player_name || report.player_code || "لاعب"}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <CalendarDays className="h-3 w-3" />
                         {formatDate(report.report_date)}
                       </span>
                       {report.report_type ? (
-                        <span>{report.report_type}</span>
+                        <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px]">
+                          {report.report_type}
+                        </span>
                       ) : null}
                       <span
-                        className={
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                           report.is_published
-                            ? "text-emerald-700"
-                            : "text-amber-700"
-                        }
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-amber-50 text-amber-700"
+                        }`}
                       >
-                        {report.is_published ? "Published" : "Draft"}
+                        {report.is_published ? "منشور" : "مسودة"}
                       </span>
                     </p>
                   </div>
                   <Link
                     href={`/coach/reports/${report.id}`}
-                    className="shrink-0 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800"
+                    className="shrink-0 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-emerald-600 hover:text-white"
                   >
-                    View
+                    عرض
                   </Link>
                 </li>
               ))}
@@ -368,30 +393,26 @@ export default function CoachDashboardView({
         </section>
       </div>
 
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-slate-800">Videos</h2>
-          <Link
-            href="/coach/videos"
-            className="text-sm font-medium text-emerald-700 hover:underline"
-          >
-            Open videos
-          </Link>
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+            <Video className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 className="text-sm font-bold text-slate-900">مكتبة الفيديوهات</h2>
+            <p className="text-xs text-slate-500">
+              {stats.videos > 0
+                ? `${stats.videos} فيديو تحليل مرتبط بتقارير اللاعبين.`
+                : "ستظهر فيديوهات التحليل هنا بمجرد إضافتها للتقارير."}
+            </p>
+          </div>
         </div>
-
-        {stats.videos > 0 ? (
-          <p className="text-sm text-slate-600">
-            {stats.videos} video{stats.videos === 1 ? "" : "s"} linked in the
-            academy library. Open the videos section to manage them.
-          </p>
-        ) : (
-          <EmptyState
-            title="No videos yet"
-            description="Player videos will appear here once they are added to reports."
-            href="/coach/videos"
-            action="Go to Videos"
-          />
-        )}
+        <Link
+          href="/coach/videos"
+          className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-800"
+        >
+          فتح المكتبة
+        </Link>
       </section>
     </div>
   );
@@ -409,12 +430,12 @@ function EmptyState({
   action: string;
 }) {
   return (
-    <div className="rounded-xl bg-slate-50 px-4 py-6 text-center">
-      <p className="font-medium text-slate-800">{title}</p>
-      <p className="mt-1 text-sm text-slate-500">{description}</p>
+    <div className="rounded-2xl bg-slate-50 px-4 py-6 text-center">
+      <p className="font-bold text-slate-800">{title}</p>
+      <p className="mt-1 text-xs text-slate-500">{description}</p>
       <Link
         href={href}
-        className="mt-3 inline-flex text-sm font-semibold text-emerald-700 hover:underline"
+        className="mt-3 inline-flex text-xs font-bold text-emerald-700 hover:underline"
       >
         {action}
       </Link>

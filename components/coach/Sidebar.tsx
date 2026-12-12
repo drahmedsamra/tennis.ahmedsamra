@@ -13,7 +13,7 @@ export default function Sidebar() {
   return (
     <aside className="flex h-full min-h-screen w-72 flex-col bg-slate-900 text-white">
       <div className="border-b border-slate-800 px-6 py-6">
-        <BrandLogo variant="dark" size="md" subtitle="Coach Dashboard" />
+        <BrandLogo variant="dark" size="md" subtitle="لوحة تحكم المدرب" />
       </div>
 
       <nav className="flex-1 space-y-1 p-4">

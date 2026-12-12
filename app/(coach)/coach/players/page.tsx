@@ -1,43 +1,44 @@
-import { createClient } from "@/lib/supabase/server";
-import PlayersTable from "@/components/coach/PlayersTable";
 import Link from "next/link";
+import { Plus, Users } from "lucide-react";
+
+import { getPlayers } from "@/services/players";
+import PlayersTable from "@/components/coach/PlayersTable";
+
+export const dynamic = "force-dynamic";
 
 export default async function PlayersPage() {
-  const supabase = await createClient();
-
-  const { data: players } = await supabase
-    .from("players")
-    .select("*")
-    .order("preferred_name_ar");
+  const players = await getPlayers();
 
   return (
-    <div className="space-y-8">
-
-      <div className="flex items-center justify-between">
-
-        <div>
-
-          <h1 className="text-3xl font-bold">
-            Players
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Manage all players.
-          </p>
-
+    <div className="mx-auto max-w-6xl space-y-6">
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white px-5 py-5 shadow-sm sm:px-7">
+        <div className="flex items-center gap-3.5">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+            <Users className="h-6 w-6" />
+          </span>
+          <div>
+            <div className="flex items-center gap-2.5">
+              <h1 className="text-2xl font-black text-slate-900">اللاعبون</h1>
+              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
+                {players.length}
+              </span>
+            </div>
+            <p className="mt-0.5 text-sm text-slate-500">
+              إدارة ملفات اللاعبين، الباكدجات، والوصول السريع لبوابة كل لاعب.
+            </p>
+          </div>
         </div>
 
         <Link
           href="/coach/players/new"
-          className="rounded-xl bg-green-600 px-5 py-3 font-semibold text-white hover:bg-green-700"
+          className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
         >
-          + Add Player
+          <Plus className="h-4 w-4" />
+          إضافة لاعب جديد
         </Link>
+      </header>
 
-      </div>
-
-      <PlayersTable players={players ?? []} />
-
+      <PlayersTable players={players} />
     </div>
   );
 }
