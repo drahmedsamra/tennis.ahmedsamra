@@ -51,7 +51,9 @@ function buildReport(formData: FormData): NewReport {
     youtube_url: formData.get("youtube_url")?.toString().trim() || null,
     report_date: formData.get("report_date")?.toString() ?? "",
     is_published: formData.get("is_published") === "on",
-    package_id: formData.get("package_id")?.toString() || null,
+    package_id: isObservation
+      ? null
+      : formData.get("package_id")?.toString() || null,
     is_observation: isObservation,
     sessions_count: isObservation
       ? 0
@@ -59,12 +61,17 @@ function buildReport(formData: FormData): NewReport {
           const raw = formData.get("sessions_count")?.toString().trim();
           return raw !== undefined && raw !== "" ? Math.max(0, Number(raw)) : 0;
         })(),
-    // Cost / paid status only apply to single sessions (not inside a package)
+    // Cost / paid status only apply to non-observation single sessions
     price:
-      !formData.get("package_id") && formData.get("price")?.toString().trim()
+      !isObservation &&
+      !formData.get("package_id") &&
+      formData.get("price")?.toString().trim()
         ? Number(formData.get("price"))
         : null,
-    is_paid: !formData.get("package_id") && formData.get("is_paid") === "on",
+    is_paid:
+      !isObservation &&
+      !formData.get("package_id") &&
+      formData.get("is_paid") === "on",
   };
 }
 

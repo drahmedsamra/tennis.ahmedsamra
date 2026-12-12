@@ -217,8 +217,10 @@ export default function ReportForm({
               onChange={(e) => {
                 if (e.target.value.includes("مشاهدة")) {
                   setIsObservation(true);
+                  setSelectedPackage("");
                   setSessionsCount("0");
-                  if (!manualPrice) setPriceValue("");
+                  setManualPrice(false);
+                  setPriceValue("");
                 }
               }}
               placeholder="مثال: تحليل أداء مباراة نصف النهائي"
@@ -238,8 +240,10 @@ export default function ReportForm({
               onChange={(e) => {
                 if (e.target.value.includes("مشاهدة")) {
                   setIsObservation(true);
+                  setSelectedPackage("");
                   setSessionsCount("0");
-                  if (!manualPrice) setPriceValue("");
+                  setManualPrice(false);
+                  setPriceValue("");
                 }
               }}
               placeholder="مثال: تقرير ماتش، مشاهدة، تقييم شهري"
@@ -327,7 +331,8 @@ export default function ReportForm({
             </label>
             <select
               name="package_id"
-              value={selectedPackage}
+              disabled={isObservation}
+              value={isObservation ? "" : selectedPackage}
               onChange={(e) => {
                 const nextPkg = e.target.value;
                 setSelectedPackage(nextPkg);
@@ -335,7 +340,7 @@ export default function ReportForm({
                   setPriceValue(computeAutoPrice(selectedPlayer, sessionsCount));
                 }
               }}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10 disabled:opacity-50"
             >
               <option value="">سيشن / خدمة منفردة (بتكلفة مستقلة)</option>
               {playerPackages.map((p) => (
@@ -357,8 +362,10 @@ export default function ReportForm({
                 const checked = e.target.checked;
                 setIsObservation(checked);
                 if (checked) {
+                  setSelectedPackage("");
                   setSessionsCount("0");
-                  if (!manualPrice) setPriceValue("");
+                  setManualPrice(false);
+                  setPriceValue("");
                 }
               }}
               className="h-5 w-5 rounded-lg border-slate-300 text-emerald-600 focus:ring-emerald-500"
@@ -405,7 +412,7 @@ export default function ReportForm({
           <div>
             <label className="mb-2 block text-sm font-bold text-slate-700">
               التكلفة (جنيه)
-              {!inPackage && selectedPlayerObj?.session_price != null ? (
+              {!isObservation && !inPackage && selectedPlayerObj?.session_price != null ? (
                 <span className="mr-2 text-xs font-normal text-emerald-700">
                   (سعر السيشن للاعب: {selectedPlayerObj.session_price} ج)
                 </span>
@@ -416,13 +423,19 @@ export default function ReportForm({
               type="number"
               min="0"
               step="0.01"
-              disabled={inPackage}
-              value={inPackage ? "" : priceValue}
+              disabled={isObservation || inPackage}
+              value={isObservation || inPackage ? "" : priceValue}
               onChange={(e) => {
                 setManualPrice(true);
                 setPriceValue(e.target.value);
               }}
-              placeholder={inPackage ? "محسوبة ضمن الباكدج" : "مثال: 500"}
+              placeholder={
+                isObservation
+                  ? "مشاهدة بدون تكلفة"
+                  : inPackage
+                    ? "محسوبة ضمن الباكدج"
+                    : "مثال: 500"
+              }
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10 disabled:opacity-50"
             />
           </div>
@@ -433,8 +446,8 @@ export default function ReportForm({
               id="is_paid"
               name="is_paid"
               type="checkbox"
-              disabled={inPackage}
-              defaultChecked={report?.is_paid ?? false}
+              disabled={isObservation || inPackage}
+              defaultChecked={!isObservation && (report?.is_paid ?? false)}
               className="h-5 w-5 rounded-lg border-slate-300 text-emerald-600 focus:ring-emerald-500 disabled:opacity-50"
             />
             <label htmlFor="is_paid" className="cursor-pointer text-sm font-bold text-slate-800">
