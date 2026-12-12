@@ -19,6 +19,8 @@ type ReportRow = {
   package_id?: string | null;
   sessions_count?: number | null;
   is_observation?: boolean;
+  author_name?: string | null;
+  author_username?: string | null;
   players: {
     id?: string;
     player_code: string;
@@ -28,9 +30,25 @@ type ReportRow = {
 
 type FilterKey = "all" | "package" | "unpaid" | "draft";
 
-export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
+type CurrentCoach = {
+  role: "admin" | "coach";
+  username: string;
+};
+
+export default function ReportsTable({
+  reports,
+  currentCoach,
+}: {
+  reports: ReportRow[];
+  currentCoach: CurrentCoach;
+}) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterKey>("all");
+
+  const canEditReport = (r: ReportRow) =>
+    currentCoach.role === "admin" ||
+    (r.author_username != null &&
+      r.author_username.toLowerCase() === currentCoach.username.toLowerCase());
 
   const counts = useMemo(() => {
     const unpaid = reports.filter(
@@ -169,7 +187,12 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                       {report.overall_rating}/10
                     </span>
                   ) : null}
-                  <BillingBadge report={report} />
+                  {report.author_username ? (
+                    <span className="font-mono text-[11px] text-slate-400">
+                      @{report.author_username}
+                    </span>
+                  ) : null}
+                  <BillingBadge report={report} canToggle={canEditReport(report)} />
                 </div>
 
                 <div className="flex items-center gap-2 border-t border-slate-100 pt-3">
@@ -180,17 +203,21 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                     <Eye className="h-3.5 w-3.5" />
                     عرض
                   </Link>
-                  <Link
-                    href={`/coach/reports/${report.id}/edit`}
-                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                    تعديل
-                  </Link>
-                  <DeleteReportButton
-                    reportId={report.id}
-                    playerId={report.players?.id}
-                  />
+                  {canEditReport(report) && (
+                    <>
+                      <Link
+                        href={`/coach/reports/${report.id}/edit`}
+                        className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        تعديل
+                      </Link>
+                      <DeleteReportButton
+                        reportId={report.id}
+                        playerId={report.players?.id}
+                      />
+                    </>
+                  )}
                 </div>
               </article>
             ))}
@@ -203,6 +230,7 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                 <tr>
                   <th className="px-4 py-4 text-right">اللاعب</th>
                   <th className="px-4 py-4 text-right">العنوان والنوع</th>
+                  <th className="px-4 py-4 text-right">الكاتب</th>
                   <th className="px-4 py-4 text-right">التاريخ</th>
                   <th className="px-4 py-4 text-center">التقييم</th>
                   <th className="px-4 py-4 text-center">الحالة</th>
@@ -250,6 +278,17 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                       ) : null}
                     </td>
 
+                    <td className="px-4 py-4">
+                      <span className="text-xs font-semibold text-slate-700">
+                        {report.author_name || "—"}
+                      </span>
+                      {report.author_username ? (
+                        <p className="font-mono text-[11px] text-slate-400">
+                          @{report.author_username}
+                        </p>
+                      ) : null}
+                    </td>
+
                     <td className="px-4 py-4 text-xs text-slate-600">
                       {report.report_date ?? "—"}
                     </td>
@@ -277,7 +316,7 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                     </td>
 
                     <td className="px-4 py-4">
-                      <BillingBadge report={report} />
+                      <BillingBadge report={report} canToggle={canEditReport(report)} />
                     </td>
 
                     <td className="px-4 py-4">
@@ -289,17 +328,21 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                           <Eye className="h-3.5 w-3.5" />
                           عرض
                         </Link>
-                        <Link
-                          href={`/coach/reports/${report.id}/edit`}
-                          className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                          تعديل
-                        </Link>
-                        <DeleteReportButton
-                          reportId={report.id}
-                          playerId={report.players?.id}
-                        />
+                        {canEditReport(report) && (
+                          <>
+                            <Link
+                              href={`/coach/reports/${report.id}/edit`}
+                              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                              تعديل
+                            </Link>
+                            <DeleteReportButton
+                              reportId={report.id}
+                              playerId={report.players?.id}
+                            />
+                          </>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -313,7 +356,13 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
   );
 }
 
-function BillingBadge({ report }: { report: ReportRow }) {
+function BillingBadge({
+  report,
+  canToggle = true,
+}: {
+  report: ReportRow;
+  canToggle?: boolean;
+}) {
   const count = report.sessions_count ?? 1;
   const countSuffix = count > 1 ? ` · ${count} سيشن` : "";
 
@@ -329,6 +378,20 @@ function BillingBadge({ report }: { report: ReportRow }) {
       <span className="text-xs font-semibold text-slate-500">{count} سيشن</span>
     ) : (
       <span className="text-xs text-slate-300">—</span>
+    );
+  }
+  if (!canToggle) {
+    return (
+      <span
+        className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${
+          report.is_paid
+            ? "bg-emerald-50 text-emerald-700"
+            : "bg-red-50 text-red-700"
+        }`}
+      >
+        {report.price} ج · {report.is_paid ? "مدفوع" : "غير مدفوع"}
+        {countSuffix}
+      </span>
     );
   }
   return (

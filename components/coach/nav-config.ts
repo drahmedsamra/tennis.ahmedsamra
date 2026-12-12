@@ -2,6 +2,7 @@ import {
   FileText,
   Images,
   LayoutDashboard,
+  ShieldCheck,
   Sparkles,
   UserPlus,
   Users,
@@ -15,6 +16,7 @@ export type CoachNavItem = {
   shortTitle?: string;
   href: string;
   icon: LucideIcon;
+  adminOnly?: boolean;
 };
 
 export const coachNavItems: CoachNavItem[] = [
@@ -65,6 +67,13 @@ export const coachNavItems: CoachNavItem[] = [
     shortTitle: "الذكي",
     href: "/coach/ai",
     icon: Sparkles,
+  },
+  {
+    title: "المدربون",
+    shortTitle: "المدربون",
+    href: "/coach/coaches",
+    icon: ShieldCheck,
+    adminOnly: true,
   },
 ];
 

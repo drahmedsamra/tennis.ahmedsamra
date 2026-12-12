@@ -6,13 +6,20 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { coachNavItems, isCoachNavActive } from "@/components/coach/nav-config";
 
-export default function MobileNav() {
+export default function MobileNav({
+  isAdmin = false,
+}: {
+  isAdmin?: boolean;
+}) {
   const pathname = usePathname();
+  const visibleItems = coachNavItems.filter(
+    (item) => !item.adminOnly || isAdmin,
+  );
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur-md lg:hidden">
-      <ul className="mx-auto grid max-w-lg grid-cols-8 px-1 pb-[env(safe-area-inset-bottom)]">
-        {coachNavItems.map((item) => {
+      <ul className="mx-auto flex max-w-lg items-center justify-around overflow-x-auto px-1 pb-[env(safe-area-inset-bottom)]">
+        {visibleItems.map((item) => {
           const Icon = item.icon;
           const active = isCoachNavActive(pathname, item.href);
 

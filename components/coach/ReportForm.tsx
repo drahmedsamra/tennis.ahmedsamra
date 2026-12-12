@@ -29,6 +29,7 @@ type ReportFormProps = {
   report?: Partial<Report>;
   initialVideos?: ReportVideo[];
   packages?: PlayerPackageWithUsage[];
+  defaultAuthorName?: string;
   action: (formData: FormData) => void | Promise<void>;
   players: {
     id: string;
@@ -42,6 +43,7 @@ export default function ReportForm({
   report,
   initialVideos,
   packages = [],
+  defaultAuthorName = "Ahmed Samra",
   action,
   players,
 }: ReportFormProps) {
@@ -319,7 +321,7 @@ export default function ReportForm({
             <input
               name="author_name"
               type="text"
-              defaultValue={report?.author_name ?? "Ahmed Samra"}
+              defaultValue={report?.author_name ?? defaultAuthorName}
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
             />
           </div>

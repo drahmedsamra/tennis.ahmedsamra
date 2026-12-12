@@ -9,17 +9,30 @@ import { cn } from "@/lib/utils";
 import { coachNavItems, isCoachNavActive } from "@/components/coach/nav-config";
 import { BrandLogo } from "@/components/common/brand-logo";
 
-export default function Sidebar() {
+export default function Sidebar({
+  isAdmin = false,
+  coachName,
+}: {
+  isAdmin?: boolean;
+  coachName?: string;
+}) {
   const pathname = usePathname();
+  const visibleItems = coachNavItems.filter(
+    (item) => !item.adminOnly || isAdmin,
+  );
 
   return (
     <aside className="flex h-full min-h-screen w-72 flex-col bg-slate-900 text-white">
       <div className="border-b border-slate-800 px-6 py-6">
-        <BrandLogo variant="dark" size="md" subtitle="لوحة تحكم المدرب" />
+        <BrandLogo
+          variant="dark"
+          size="md"
+          subtitle={coachName ? `أهلاً، ${coachName}` : "لوحة تحكم المدرب"}
+        />
       </div>
 
       <nav className="flex-1 space-y-1 p-4">
-        {coachNavItems.map((item) => {
+        {visibleItems.map((item) => {
           const Icon = item.icon;
           const active = isCoachNavActive(pathname, item.href);
 

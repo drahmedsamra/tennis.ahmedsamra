@@ -15,6 +15,7 @@ import PackagesManager from "@/components/coach/PackagesManager";
 import ToggleReportPaidButton from "@/components/coach/ToggleReportPaidButton";
 import DeleteReportButton from "@/components/coach/DeleteReportButton";
 import DeletePlayerButton from "@/components/coach/DeletePlayerButton";
+import { canManageReport, requireCoach } from "@/lib/coach-auth";
 import { createClient } from "@/lib/supabase/server";
 import { getPackages } from "@/services/packages";
 import { getPlayerById } from "@/services/players";
@@ -41,7 +42,8 @@ async function getPlayerReports(playerId: string): Promise<Report[]> {
 export default async function PlayerPage({ params }: Props) {
   const { id } = await params;
 
-  const [player, packages, reports] = await Promise.all([
+  const [coach, player, packages, reports] = await Promise.all([
+    requireCoach(),
     getPlayerById(id),
     getPackages(id),
     getPlayerReports(id),
@@ -229,20 +231,37 @@ export default async function PlayerPage({ params }: Props) {
                         ضمن باكدج{report.sessions_count > 1 ? ` · ${report.sessions_count} سيشن` : ""}
                       </span>
                     ) : report.price != null ? (
-                      <ToggleReportPaidButton
-                        reportId={report.id}
-                        playerId={player.id}
-                        price={report.price}
-                        isPaid={Boolean(report.is_paid)}
-                        sessionsCount={report.sessions_count ?? 1}
-                      />
+                      canManageReport(coach, report.author_username) ? (
+                        <ToggleReportPaidButton
+                          reportId={report.id}
+                          playerId={player.id}
+                          price={report.price}
+                          isPaid={Boolean(report.is_paid)}
+                          sessionsCount={report.sessions_count ?? 1}
+                        />
+                      ) : (
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                            report.is_paid
+                              ? "bg-emerald-50 text-emerald-700"
+                              : "bg-red-50 text-red-700"
+                          }`}
+                        >
+                          {report.price} ج · {report.is_paid ? "مدفوع" : "غير مدفوع"}
+                        </span>
+                      )
                     ) : null}
                   </div>
-                  <p className="mt-1 flex items-center gap-3 text-xs text-slate-500">
+                  <p className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1">
                       <CalendarDays className="h-3.5 w-3.5" />
                       {report.report_date || "—"}
                     </span>
+                    {report.author_username ? (
+                      <span className="font-mono text-[11px] text-slate-400">
+                        @{report.author_username}
+                      </span>
+                    ) : null}
                     {report.report_type ? <span>{report.report_type}</span> : null}
                     {report.overall_rating ? (
                       <span className="font-bold text-emerald-700">
@@ -259,16 +278,20 @@ export default async function PlayerPage({ params }: Props) {
                   >
                     عرض
                   </Link>
-                  <Link
-                    href={`/coach/reports/${report.id}/edit`}
-                    className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
-                  >
-                    تعديل
-                  </Link>
-                  <DeleteReportButton
-                    reportId={report.id}
-                    playerId={player.id}
-                  />
+                  {canManageReport(coach, report.author_username) && (
+                    <>
+                      <Link
+                        href={`/coach/reports/${report.id}/edit`}
+                        className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                      >
+                        تعديل
+                      </Link>
+                      <DeleteReportButton
+                        reportId={report.id}
+                        playerId={player.id}
+                      />
+                    </>
+                  )}
                 </div>
               </div>
             ))}

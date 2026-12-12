@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { canManageReport, requireCoach } from "@/lib/coach-auth";
 import { getReportById } from "@/services/reports";
 import { getVideosByReportId } from "@/services/videos";
 import { YouTubeEmbed } from "@/components/common/youtube-embed";
@@ -14,10 +15,12 @@ type Props = {
 export default async function ReportPage({ params }: Props) {
   const { id } = await params;
 
-  const [report, videos] = await Promise.all([
+  const [coach, report, videos] = await Promise.all([
+    requireCoach(),
     getReportById(id),
     getVideosByReportId(id),
   ]);
+  const canEdit = canManageReport(coach, report?.author_username);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 pb-10">
@@ -34,6 +37,11 @@ export default async function ReportPage({ params }: Props) {
           </h1>
           <p className="mt-1 text-sm text-slate-500">
             تاريخ التقرير: {report.report_date || "-"} • المدرب: {report.author_name}
+            {report.author_username ? (
+              <span className="mr-1.5 font-mono text-xs text-slate-400">
+                (@{report.author_username})
+              </span>
+            ) : null}
           </p>
         </div>
 
@@ -45,20 +53,24 @@ export default async function ReportPage({ params }: Props) {
             <ArrowRight className="h-4 w-4" />
             كل التقارير
           </Link>
-          <Link
-            href={`/coach/reports/${id}/edit`}
-            className="inline-flex items-center gap-1.5 rounded-2xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-slate-800"
-          >
-            <Edit className="h-4 w-4" />
-            تعديل التقرير
-          </Link>
-          <DeleteReportButton
-            reportId={id}
-            playerId={report.player_id}
-            redirectTo="/coach/reports"
-            label="حذف"
-            className="inline-flex items-center gap-1.5 rounded-2xl bg-red-50 px-4 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-100 disabled:opacity-50"
-          />
+          {canEdit && (
+            <>
+              <Link
+                href={`/coach/reports/${id}/edit`}
+                className="inline-flex items-center gap-1.5 rounded-2xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-slate-800"
+              >
+                <Edit className="h-4 w-4" />
+                تعديل التقرير
+              </Link>
+              <DeleteReportButton
+                reportId={id}
+                playerId={report.player_id}
+                redirectTo="/coach/reports"
+                label="حذف"
+                className="inline-flex items-center gap-1.5 rounded-2xl bg-red-50 px-4 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-100 disabled:opacity-50"
+              />
+            </>
+          )}
         </div>
       </div>
 

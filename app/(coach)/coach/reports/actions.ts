@@ -2,9 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { canManageReport, requireCoach } from "@/lib/coach-auth";
 import {
   createReport,
   deleteReport as deleteReportService,
+  getReportById,
   updateReport as updateReportService,
 } from "@/services/reports";
 import { syncReportVideos, type SyncVideoInput } from "@/services/videos";
@@ -29,7 +31,11 @@ function parseVideos(formData: FormData): SyncVideoInput[] {
   return [];
 }
 
-function buildReport(formData: FormData): NewReport {
+function buildReport(
+  formData: FormData,
+  fallbackAuthorName: string,
+  authorUsername: string,
+): NewReport {
   const title = formData.get("title")?.toString().trim() ?? "";
   const reportType = formData.get("report_type")?.toString().trim() ?? "";
   const isObservation =
@@ -47,7 +53,9 @@ function buildReport(formData: FormData): NewReport {
     overall_rating: formData.get("overall_rating")
       ? Number(formData.get("overall_rating"))
       : null,
-    author_name: formData.get("author_name")?.toString().trim() ?? "Ahmed Samra",
+    author_name:
+      formData.get("author_name")?.toString().trim() || fallbackAuthorName,
+    author_username: authorUsername,
     youtube_url: formData.get("youtube_url")?.toString().trim() || null,
     report_date: formData.get("report_date")?.toString() ?? "",
     is_published: formData.get("is_published") === "on",
@@ -76,7 +84,8 @@ function buildReport(formData: FormData): NewReport {
 }
 
 export async function saveReport(formData: FormData) {
-  const report = buildReport(formData);
+  const coach = await requireCoach();
+  const report = buildReport(formData, coach.display_name, coach.username);
   const videos = parseVideos(formData);
 
   // If videos were provided, ensure the primary youtube_url is filled
@@ -98,7 +107,17 @@ export async function saveReport(formData: FormData) {
 }
 
 export async function updateReport(id: string, formData: FormData) {
-  const report = buildReport(formData);
+  const coach = await requireCoach();
+  const existing = await getReportById(id);
+  if (!canManageReport(coach, existing?.author_username)) {
+    throw new Error("غير مصرح بتعديل تقرير مدرب آخر.");
+  }
+
+  const report = buildReport(
+    formData,
+    existing?.author_name ?? coach.display_name,
+    existing?.author_username ?? coach.username,
+  );
   const videos = parseVideos(formData);
 
   if (videos.length > 0 && videos[0].youtube_url) {
@@ -121,6 +140,12 @@ export async function toggleReportPaid(
   nextPaid: boolean,
   playerId?: string,
 ) {
+  const coach = await requireCoach();
+  const existing = await getReportById(reportId);
+  if (!canManageReport(coach, existing?.author_username)) {
+    throw new Error("غير مصرح بتعديل تقرير مدرب آخر.");
+  }
+
   await updateReportService(reportId, { is_paid: nextPaid });
 
   revalidatePath("/coach/reports");
@@ -138,6 +163,12 @@ export async function removeReport(
   playerId?: string,
   redirectTo?: string,
 ) {
+  const coach = await requireCoach();
+  const existing = await getReportById(reportId);
+  if (!canManageReport(coach, existing?.author_username)) {
+    throw new Error("غير مصرح بحذف تقرير مدرب آخر.");
+  }
+
   await deleteReportService(reportId);
 
   revalidatePath("/coach/reports");

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { FilePlus, FileText } from "lucide-react";
 
+import { requireCoach } from "@/lib/coach-auth";
 import { getReports } from "@/services/reports";
 import ReportsTable from "@/components/coach/ReportsTable";
 
 export const dynamic = "force-dynamic";
 
 export default async function ReportsPage() {
-  const reports = await getReports();
+  const [coach, reports] = await Promise.all([requireCoach(), getReports()]);
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -40,7 +41,10 @@ export default async function ReportsPage() {
         </Link>
       </header>
 
-      <ReportsTable reports={reports} />
+      <ReportsTable
+        reports={reports}
+        currentCoach={{ role: coach.role, username: coach.username }}
+      />
     </div>
   );
 }

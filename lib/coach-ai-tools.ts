@@ -1,5 +1,7 @@
 import { billingSummary, packageRemaining } from "@/lib/billing";
+import { canManageReport } from "@/lib/coach-auth";
 import { createClient } from "@/lib/supabase/server";
+import type { CoachProfile } from "@/types/coaches";
 import {
   deleteGalleryImage,
   getAllGalleryImages,
@@ -30,6 +32,7 @@ import {
 import {
   createReport,
   deleteReport,
+  getReportById,
   updateReport,
 } from "@/services/reports";
 import { createVideo } from "@/services/videos";
@@ -414,6 +417,7 @@ async function generateUniqueCode(
 export async function executeCoachAiTool(
   name: string,
   args: Record<string, unknown>,
+  coach: CoachProfile,
 ): Promise<{ result: unknown; summary?: string; createdReportId?: string }> {
   const supabase = await createClient();
 
@@ -555,7 +559,8 @@ export async function executeCoachAiTool(
         report_type: reportType,
         report_period: null,
         overall_rating: args.overall_rating != null ? Number(args.overall_rating) : null,
-        author_name: "Ahmed Samra",
+        author_name: coach.display_name,
+        author_username: coach.username,
         youtube_url: args.youtube_url ? String(args.youtube_url).trim() : null,
         report_date: today,
         is_published: args.is_published !== false,
@@ -575,12 +580,20 @@ export async function executeCoachAiTool(
     case "update_report": {
       const { report_id, ...rest } = args;
       const id = String(report_id ?? "");
+      const existing = await getReportById(id);
+      if (!canManageReport(coach, existing?.author_username)) {
+        return { result: { error: "غير مصرح: هذا التقرير كتبه مدرب آخر ولا يمكنك تعديله." } };
+      }
       await updateReport(id, rest);
       return { result: { updated: id }, summary: "تم تحديث التقرير" };
     }
 
     case "set_report_paid": {
       const reportId = String(args.report_id ?? "");
+      const existing = await getReportById(reportId);
+      if (!canManageReport(coach, existing?.author_username)) {
+        return { result: { error: "غير مصرح: هذا التقرير كتبه مدرب آخر ولا يمكنك تعديل حالة دفعه." } };
+      }
       const isPaid = Boolean(args.is_paid);
       await updateReport(reportId, { is_paid: isPaid });
       return {
@@ -590,9 +603,14 @@ export async function executeCoachAiTool(
     }
 
     case "delete_report": {
+      const reportId = String(args.report_id ?? "");
+      const existing = await getReportById(reportId);
+      if (!canManageReport(coach, existing?.author_username)) {
+        return { result: { error: "غير مصرح: هذا التقرير كتبه مدرب آخر ولا يمكنك حذفه." } };
+      }
       const guard = confirmGuard(args.confirmed);
       if (guard) return guard;
-      await deleteReport(String(args.report_id ?? ""));
+      await deleteReport(reportId);
       return { result: { deleted: true }, summary: "تم حذف التقرير نهائياً" };
     }
 

@@ -1,4 +1,7 @@
+import { redirect } from "next/navigation";
+
 import ReportForm from "@/components/coach/ReportForm";
+import { canManageReport, requireCoach } from "@/lib/coach-auth";
 import { getReportById } from "@/services/reports";
 import { getPlayers } from "@/services/players";
 import { getPackages } from "@/services/packages";
@@ -16,12 +19,17 @@ type Props = {
 export default async function EditReportPage({ params }: Props) {
   const { id } = await params;
 
-  const [report, players, existingVideos, packages] = await Promise.all([
+  const [coach, report, players, existingVideos, packages] = await Promise.all([
+    requireCoach(),
     getReportById(id),
     getPlayers(),
     getVideosByReportId(id),
     getPackages(),
   ]);
+
+  if (!canManageReport(coach, report?.author_username)) {
+    redirect(`/coach/reports/${id}`);
+  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">

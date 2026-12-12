@@ -17,6 +17,8 @@ export interface Report {
 
   author_name: string;
 
+  author_username: string | null;
+
   youtube_url: string | null;
 
   report_date: string;

@@ -1,4 +1,5 @@
 import ReportForm from "@/components/coach/ReportForm";
+import { requireCoach } from "@/lib/coach-auth";
 import { saveReport } from "../actions";
 import { getPlayers } from "@/services/players";
 import { getPackages } from "@/services/packages";
@@ -10,7 +11,8 @@ export default async function NewReportPage({
 }: {
   searchParams: Promise<{ playerId?: string }>;
 }) {
-  const [{ playerId }, [players, packages]] = await Promise.all([
+  const [coach, { playerId }, [players, packages]] = await Promise.all([
+    requireCoach(),
     searchParams,
     Promise.all([getPlayers(), getPackages()]),
   ]);
@@ -30,6 +32,7 @@ export default async function NewReportPage({
         report={playerId ? { player_id: playerId } : undefined}
         players={players}
         packages={packages}
+        defaultAuthorName={coach.display_name}
         action={saveReport}
       />
     </div>
