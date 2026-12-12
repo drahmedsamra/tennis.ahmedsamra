@@ -70,7 +70,12 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
           {/* Mobile cards */}
           <div className="grid gap-3 md:hidden">
             {filtered.map((player) => {
-              const name = player.preferred_name_ar || player.full_name_ar;
+              const fullName = player.full_name_ar || player.preferred_name_ar;
+              const preferred =
+                player.preferred_name_ar &&
+                player.preferred_name_ar !== fullName
+                  ? player.preferred_name_ar
+                  : null;
               const age = calcAge(player.birth_year);
               return (
                 <article
@@ -79,7 +84,14 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-bold text-slate-900">{name}</h3>
+                      <h3 className="font-bold text-slate-900">
+                        {fullName}
+                        {preferred ? (
+                          <span className="mr-1.5 text-xs font-normal text-slate-400">
+                            ({preferred})
+                          </span>
+                        ) : null}
+                      </h3>
                       <p className="mt-0.5 text-xs text-slate-500">
                         {player.birth_year ? `مواليد ${player.birth_year}` : "—"}
                         {age ? ` (${age} سنة)` : ""}
@@ -112,7 +124,7 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                       <Pencil className="h-3.5 w-3.5" />
                       تعديل
                     </Link>
-                    <DeletePlayerButton playerId={player.id} playerName={name} />
+                    <DeletePlayerButton playerId={player.id} playerName={fullName} />
                   </div>
                 </article>
               );
@@ -135,7 +147,12 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filtered.map((player) => {
-                  const name = player.preferred_name_ar || player.full_name_ar;
+                  const fullName = player.full_name_ar || player.preferred_name_ar;
+                  const preferred =
+                    player.preferred_name_ar &&
+                    player.preferred_name_ar !== fullName
+                      ? player.preferred_name_ar
+                      : null;
                   const age = calcAge(player.birth_year);
                   return (
                     <tr
@@ -152,12 +169,11 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                           href={`/coach/players/${player.id}`}
                           className="font-bold text-slate-900 hover:text-emerald-700"
                         >
-                          {name}
+                          {fullName}
                         </Link>
-                        {player.full_name_ar &&
-                        player.full_name_ar !== name ? (
+                        {preferred ? (
                           <p className="text-xs text-slate-400">
-                            {player.full_name_ar}
+                            الاسم المفضل: {preferred}
                           </p>
                         ) : null}
                       </td>
@@ -204,7 +220,7 @@ export default function PlayersTable({ players }: { players: PlayerRow[] }) {
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </Link>
-                          <DeletePlayerButton playerId={player.id} playerName={name} />
+                          <DeletePlayerButton playerId={player.id} playerName={fullName} />
                         </div>
                       </td>
                     </tr>
