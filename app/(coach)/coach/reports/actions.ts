@@ -30,12 +30,19 @@ function parseVideos(formData: FormData): SyncVideoInput[] {
 }
 
 function buildReport(formData: FormData): NewReport {
+  const title = formData.get("title")?.toString().trim() ?? "";
+  const reportType = formData.get("report_type")?.toString().trim() ?? "";
+  const isObservation =
+    formData.get("is_observation") === "on" ||
+    title.includes("مشاهدة") ||
+    reportType.includes("مشاهدة");
+
   return {
     player_id: formData.get("player_id")?.toString() ?? "",
-    title: formData.get("title")?.toString().trim() ?? "",
+    title,
     summary: formData.get("summary")?.toString().trim() || null,
     content_markdown: formData.get("content_markdown")?.toString().trim() ?? "",
-    report_type: formData.get("report_type")?.toString().trim() ?? "",
+    report_type: reportType,
     report_period: formData.get("report_period")?.toString().trim() || null,
     overall_rating: formData.get("overall_rating")
       ? Number(formData.get("overall_rating"))
@@ -45,10 +52,13 @@ function buildReport(formData: FormData): NewReport {
     report_date: formData.get("report_date")?.toString() ?? "",
     is_published: formData.get("is_published") === "on",
     package_id: formData.get("package_id")?.toString() || null,
-    sessions_count: (() => {
-      const raw = formData.get("sessions_count")?.toString().trim();
-      return raw !== undefined && raw !== "" ? Math.max(0, Number(raw)) : 0;
-    })(),
+    is_observation: isObservation,
+    sessions_count: isObservation
+      ? 0
+      : (() => {
+          const raw = formData.get("sessions_count")?.toString().trim();
+          return raw !== undefined && raw !== "" ? Math.max(0, Number(raw)) : 0;
+        })(),
     // Cost / paid status only apply to single sessions (not inside a package)
     price:
       !formData.get("package_id") && formData.get("price")?.toString().trim()

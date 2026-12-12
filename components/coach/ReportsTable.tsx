@@ -18,6 +18,7 @@ type ReportRow = {
   is_paid?: boolean;
   package_id?: string | null;
   sessions_count?: number | null;
+  is_observation?: boolean;
   players: {
     id?: string;
     player_code: string;
@@ -240,6 +241,11 @@ export default function ReportsTable({ reports }: { reports: ReportRow[] }) {
                       {report.report_type ? (
                         <p className="mt-0.5 text-xs text-slate-400">
                           {report.report_type}
+                          {report.is_observation ? " · مشاهدة" : ""}
+                        </p>
+                      ) : report.is_observation ? (
+                        <p className="mt-0.5 text-xs text-sky-600 font-semibold">
+                          مشاهدة
                         </p>
                       ) : null}
                     </td>

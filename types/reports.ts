@@ -31,6 +31,8 @@ export interface Report {
 
   sessions_count: number;
 
+  is_observation: boolean;
+
   created_at: string;
 
   updated_at: string;

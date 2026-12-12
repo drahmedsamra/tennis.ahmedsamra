@@ -219,6 +219,11 @@ export default async function PlayerPage({ params }: Props) {
                     >
                       {report.is_published ? "منشور" : "مسودة"}
                     </span>
+                    {report.is_observation ? (
+                      <span className="rounded-full bg-purple-50 px-2.5 py-0.5 text-[11px] font-bold text-purple-700">
+                        مشاهدة
+                      </span>
+                    ) : null}
                     {report.package_id ? (
                       <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold text-sky-700">
                         ضمن باكدج{report.sessions_count > 1 ? ` · ${report.sessions_count} سيشن` : ""}

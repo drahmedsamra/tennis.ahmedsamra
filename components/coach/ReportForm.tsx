@@ -70,8 +70,15 @@ export default function ReportForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState(report?.player_id ?? "");
   const [selectedPackage, setSelectedPackage] = useState(report?.package_id ?? "");
+  const [isObservation, setIsObservation] = useState(
+    Boolean(report?.is_observation),
+  );
   const [sessionsCount, setSessionsCount] = useState<string>(
-    report?.sessions_count != null ? String(report.sessions_count) : "0",
+    report?.is_observation
+      ? "0"
+      : report?.sessions_count != null
+        ? String(report.sessions_count)
+        : "0",
   );
   const initialPlayerPrice = players.find((p) => p.id === (report?.player_id ?? ""))
     ?.session_price;
@@ -207,6 +214,13 @@ export default function ReportForm({
               type="text"
               required
               defaultValue={report?.title ?? ""}
+              onChange={(e) => {
+                if (e.target.value.includes("مشاهدة")) {
+                  setIsObservation(true);
+                  setSessionsCount("0");
+                  if (!manualPrice) setPriceValue("");
+                }
+              }}
               placeholder="مثال: تحليل أداء مباراة نصف النهائي"
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
             />
@@ -221,7 +235,14 @@ export default function ReportForm({
               name="report_type"
               type="text"
               defaultValue={report?.report_type ?? "تقرير ماتش"}
-              placeholder="مثال: تقرير ماتش، تقييم شهري، معسكر تدريبي"
+              onChange={(e) => {
+                if (e.target.value.includes("مشاهدة")) {
+                  setIsObservation(true);
+                  setSessionsCount("0");
+                  if (!manualPrice) setPriceValue("");
+                }
+              }}
+              placeholder="مثال: تقرير ماتش، مشاهدة، تقييم شهري"
               className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
             />
           </div>
@@ -325,17 +346,46 @@ export default function ReportForm({
             </select>
           </div>
 
+          {/* مشاهدة */}
+          <div className="flex items-center gap-3 md:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3">
+            <input
+              id="is_observation"
+              name="is_observation"
+              type="checkbox"
+              checked={isObservation}
+              onChange={(e) => {
+                const checked = e.target.checked;
+                setIsObservation(checked);
+                if (checked) {
+                  setSessionsCount("0");
+                  if (!manualPrice) setPriceValue("");
+                }
+              }}
+              className="h-5 w-5 rounded-lg border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            />
+            <label htmlFor="is_observation" className="cursor-pointer text-sm font-bold text-slate-800">
+              مشاهدة فقط (بدون ساعات تدريب)
+            </label>
+            <span className="text-xs text-slate-500">
+              — عند التفعيل أو كتابة كلمة «مشاهدة» يصبح عدد الساعات 0 تلقائياً
+            </span>
+          </div>
+
           {/* عدد السيشنز */}
           <div>
             <label className="mb-2 block text-sm font-bold text-slate-700">
               عدد السيشنز (الساعات)
             </label>
+            {isObservation && (
+              <input type="hidden" name="sessions_count" value="0" />
+            )}
             <input
-              name="sessions_count"
+              name={isObservation ? undefined : "sessions_count"}
               type="number"
               min="0"
               step="0.5"
-              value={sessionsCount}
+              disabled={isObservation}
+              value={isObservation ? "0" : sessionsCount}
               onChange={(e) => {
                 const nextCount = e.target.value;
                 setSessionsCount(nextCount);
@@ -344,7 +394,7 @@ export default function ReportForm({
                 }
               }}
               placeholder="0"
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/10 disabled:opacity-50"
             />
             <p className="mt-1 text-xs text-slate-400">
               اتركه 0 لو التقرير بدون ساعات (مثل تقرير مباراة أو تقييم)، أو اكتب 1 / 1.5 / 2
